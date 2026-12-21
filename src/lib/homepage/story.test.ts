@@ -67,12 +67,12 @@ describe('homepage scroll story', () => {
     expect(positions[1]).toMatchObject({ id: 'northeast', xPercent: 84, yPercent: 16 });
   });
 
-  it('keeps homepage CTA destinations and the Am9erss display mapping stable', () => {
+  it('keeps homepage CTA destinations and the Amkerss display mapping stable', () => {
     expect(HOME_CTA_ROUTES).toEqual({
       forecast: '/forecast',
       map: '/map',
       spots: '/spots',
     });
-    expect(publicSpotName('massa', 'Massa')).toBe('Am9erss');
+    expect(publicSpotName('massa', 'Massa')).toBe('Amkerss');
   });
 });

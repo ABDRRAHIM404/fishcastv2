@@ -152,6 +152,8 @@ export interface ForecastSpotIdentity {
   id: string;
   slug: string;
   name: string;
+  nameAr: string | null;
+  nameFr: string | null;
   displayName: string;
 }
 

@@ -27,7 +27,7 @@ function response(
     schemaVersion: 1,
     coverage: 'week',
     timeZone: 'Africa/Casablanca',
-    spot: { id: slug, slug, name: slug, displayName: slug },
+    spot: { id: slug, slug, name: slug, nameAr: null, nameFr: null, displayName: slug },
     range: { startDate: '2026-08-03', endDate: '2026-08-09' },
     selectedDate: '2026-08-03',
     generatedAt: '2026-08-03T08:00:00.000Z',

@@ -29,9 +29,9 @@ describe('spot exposure interpretation', () => {
     });
   });
 
-  it('resolves the repository Massa row and Am9erss product alias together', () => {
+  it('resolves the repository Massa row and Amkerss product alias together', () => {
     const massa = getSpotExposure('massa');
-    expect(massa?.aliases).toEqual(expect.arrayContaining(['Massa', 'Am9erss']));
+    expect(massa?.aliases).toEqual(expect.arrayContaining(['Massa', 'Amkerss']));
     expect(massa?.editorialNote).toContain('repository conflict');
     expect(getSpotExposure('am9erss')).toBe(massa);
   });

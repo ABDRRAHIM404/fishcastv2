@@ -36,7 +36,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/provider';
 import type { TranslationKey } from '@/i18n/types';
-import { publicSpotName } from '@/lib/forecast-ui/spots';
+import { localizedSpotName } from '@/lib/forecast-ui/spots';
 import {
   activeHomeScene,
   homeSceneOpacity,
@@ -135,10 +135,10 @@ function ExploreMapButton({ size = 'default' }: { size?: 'default' | 'lg' }) {
 }
 
 function SelectedSpotCard({ spot }: { spot?: Spot }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   if (!spot) return null;
 
-  const name = publicSpotName(spot.slug, spot.name);
+  const name = localizedSpotName(spot, locale);
   return (
     <Link href={`/spots/${spot.slug}`} className={styles.selectedSpotCard}>
       <span className={styles.selectedSpotIcon}>
@@ -158,6 +158,7 @@ function SpatialSpotField({ spots, selectedSpot }: {
   spots: readonly Spot[];
   selectedSpot?: Spot;
 }) {
+  const { locale } = useI18n();
   const positions = useMemo(
     () => normalizeSpotPositions(
       spots.map(({ id, latitude, longitude }) => ({ id, latitude, longitude }))
@@ -189,7 +190,7 @@ function SpatialSpotField({ spots, selectedSpot }: {
             style={style}
           >
             <i />
-            <b>{publicSpotName(spot.slug, spot.name)}</b>
+            <b>{localizedSpotName(spot, locale)}</b>
           </span>
         );
       })}

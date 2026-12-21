@@ -14,7 +14,11 @@ export interface RawSpotRow {
   id: string;
   slug?: string | null;
   name: string;
+  name_ar?: string | null;
+  name_fr?: string | null;
   description?: string | null;
+  description_ar?: string | null;
+  description_fr?: string | null;
   lat: number;
   lng: number;
   type: string;
@@ -53,7 +57,11 @@ export function mapSpotRow(row: RawSpotRow): Spot | null {
     id: row.id,
     slug,
     name: row.name,
+    nameAr: row.name_ar ?? null,
+    nameFr: row.name_fr ?? null,
     description: row.description ?? null,
+    descriptionAr: row.description_ar ?? null,
+    descriptionFr: row.description_fr ?? null,
     latitude: row.lat,
     longitude: row.lng,
     spotType: row.type,

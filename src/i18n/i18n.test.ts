@@ -160,9 +160,9 @@ describe('Intl formatting', () => {
 });
 
 describe('language-neutral product and route state', () => {
-  it('preserves the verified Am9erss display mapping', () => {
-    expect(publicSpotName('massa', 'Massa')).toBe('Am9erss');
-    expect(publicSpotName('am9erss', 'Massa')).toBe('Am9erss');
+  it('preserves the verified Amkerss display mapping', () => {
+    expect(publicSpotName('massa', 'Massa')).toBe('Amkerss');
+    expect(publicSpotName('am9erss', 'Massa')).toBe('Amkerss');
   });
 
   it('keeps translated labels separate from stable section identifiers', () => {

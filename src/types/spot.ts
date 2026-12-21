@@ -20,7 +20,11 @@ export interface Spot {
   id: string;
   slug: string;
   name: string;
+  nameAr: string | null;
+  nameFr: string | null;
   description: string | null;
+  descriptionAr: string | null;
+  descriptionFr: string | null;
   latitude: number;
   longitude: number;
   spotType: SpotType;

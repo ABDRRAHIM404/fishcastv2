@@ -6,7 +6,10 @@ import { FavoriteButton } from '@/components/spot/favorite-button';
 import { PremiumCard } from '@/components/spot/premium-card';
 import { SpotGallery } from '@/components/spot/spot-gallery';
 import { buttonVariants } from '@/components/ui/button';
-import { publicSpotName } from '@/lib/forecast-ui/spots';
+import {
+  localizedSpotDescription,
+  localizedSpotName,
+} from '@/lib/forecast-ui/spots';
 import type { SpotPhoto } from '@/lib/spots/photos';
 import { cn } from '@/lib/utils';
 import type { Spot } from '@/types/spot';
@@ -16,7 +19,7 @@ import { difficultyLabel, spotTypeLabel } from '@/i18n/presentation';
 
 export function SpotGuide({ spot, photos }: { spot: Spot; photos: SpotPhoto[] }) {
   const { locale, t } = useI18n();
-  const displayName = publicSpotName(spot.slug, spot.name);
+  const displayName = localizedSpotName(spot, locale);
   const factors = Object.entries(spot.difficultyFactors ?? {}).filter(
     (entry): entry is [string, string] =>
       typeof entry[1] === 'string' && entry[1].length > 0
@@ -30,7 +33,7 @@ export function SpotGuide({ spot, photos }: { spot: Spot; photos: SpotPhoto[] })
             <h2 className="font-display text-h2">{t('spot.about', { spot: displayName })}</h2>
           </div>
           <p className="mt-3 text-base leading-7 text-muted-foreground">
-            <span dir="auto">{spot.description ?? t('spot.noDescription')}</span>
+            <span dir="auto">{localizedSpotDescription(spot, locale) ?? t('spot.noDescription')}</span>
           </p>
         </PremiumCard>
 

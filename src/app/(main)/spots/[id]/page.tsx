@@ -16,7 +16,10 @@ import {
   isForecastScope,
   isForecastView,
 } from '@/lib/forecast-ui/query';
-import { publicSpotName } from '@/lib/forecast-ui/spots';
+import {
+  localizedSpotDescription,
+  localizedSpotName,
+} from '@/lib/forecast-ui/spots';
 import { spotPageSectionOrDefault } from '@/lib/spot-page/state';
 import { createTranslator } from '@/i18n/dictionaries';
 import { getRequestLocale } from '@/i18n/server';
@@ -33,13 +36,13 @@ export async function generateMetadata({
   const locale = await getRequestLocale();
   const t = createTranslator(locale);
   if (!spot) return { title: t('metadata.spotFallbackTitle') };
-  const displayName = publicSpotName(spot.slug, spot.name);
+  const displayName = localizedSpotName(spot, locale);
 
   const regionLine = [spot.region, spot.province]
     .filter(Boolean)
     .join(' · ');
   const description =
-    spot.description ??
+    localizedSpotDescription(spot, locale) ??
     t('metadata.spotDescription', { spot: displayName, region: regionLine });
 
   return {
@@ -144,7 +147,7 @@ export default async function SpotDetailsPage({
       initialScope={initialScope}
       spots={allSpots.map((item) => ({
         slug: item.slug,
-        displayName: publicSpotName(item.slug, item.name),
+        displayName: localizedSpotName(item, locale),
       }))}
     />
   );

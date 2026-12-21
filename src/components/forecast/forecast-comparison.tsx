@@ -8,6 +8,7 @@ import { isForecastComparisonResponse } from '@/lib/forecast-ui/validation';
 import { useI18n } from '@/i18n/provider';
 import { formatMeasurement, formatPercentage, formatScore, formatTime } from '@/i18n/formatting';
 import { confidenceStatus, fishingStatus, safetyStatus, windRelationshipStatus } from '@/i18n/presentation';
+import { localizedSpotName } from '@/lib/forecast-ui/spots';
 
 type State =
   | { status: 'idle' }
@@ -51,7 +52,7 @@ export function ForecastComparison({ date, time }: { date: string; time: string 
       <table className="w-full min-w-[46rem] text-sm">
         <caption className="px-4 py-3 text-start font-display text-h3">{t('comparison.caption', { time: formatTime(locale, state.data.timestamp) })}</caption>
         <thead className="bg-muted/30 text-start text-xs uppercase tracking-wider text-muted-foreground"><tr><th className="px-4 py-3">{t('comparison.spot')}</th><th className="px-3 py-3">{t('comparison.safety')}</th><th className="px-3 py-3">{t('comparison.fishing')}</th><th className="px-3 py-3">{t('comparison.waves')}</th><th className="px-3 py-3">{t('comparison.wind')}</th><th className="px-3 py-3">{t('comparison.confidence')}</th></tr></thead>
-        <tbody>{state.data.items.map((item) => <tr key={item.spot.id} className="border-t border-border/60"><th scope="row" className="px-4 py-3 text-start">{item.spot.displayName}</th><td className="px-3 py-3">{safetyStatus(t, item.safety.status)}</td><td className="px-3 py-3 tabular-nums">{formatScore(locale, item.fishing.score)} · {fishingStatus(t, item.fishing.label)}</td><td className="px-3 py-3 tabular-nums" dir="ltr">{formatMeasurement(locale, item.waveHeightM, 'm', 1)} · {formatMeasurement(locale, item.wavePeriodS, 's', 1)}</td><td className="px-3 py-3 tabular-nums">{formatMeasurement(locale, item.windSpeedKmh, 'km/h')} · {windRelationshipStatus(t, item.windRelationship)}</td><td className="px-3 py-3">{confidenceStatus(t, item.confidence.label)} · {formatPercentage(locale, item.confidence.completenessPercentage)}</td></tr>)}</tbody>
+        <tbody>{state.data.items.map((item) => <tr key={item.spot.id} className="border-t border-border/60"><th scope="row" className="px-4 py-3 text-start">{localizedSpotName(item.spot, locale)}</th><td className="px-3 py-3">{safetyStatus(t, item.safety.status)}</td><td className="px-3 py-3 tabular-nums">{formatScore(locale, item.fishing.score)} · {fishingStatus(t, item.fishing.label)}</td><td className="px-3 py-3 tabular-nums" dir="ltr">{formatMeasurement(locale, item.waveHeightM, 'm', 1)} · {formatMeasurement(locale, item.wavePeriodS, 's', 1)}</td><td className="px-3 py-3 tabular-nums">{formatMeasurement(locale, item.windSpeedKmh, 'km/h')} · {windRelationshipStatus(t, item.windRelationship)}</td><td className="px-3 py-3">{confidenceStatus(t, item.confidence.label)} · {formatPercentage(locale, item.confidence.completenessPercentage)}</td></tr>)}</tbody>
       </table>
       {state.data.failures.length > 0 ? <p className="border-t border-border px-4 py-3 text-xs text-muted-foreground">{t('comparison.unavailable', { spots: state.data.failures.join(', ') })}</p> : null}
     </div>

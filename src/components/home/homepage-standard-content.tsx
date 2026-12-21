@@ -20,7 +20,7 @@ import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n/provider';
 import { difficultyLabel, spotTypeLabel } from '@/i18n/presentation';
 import type { TranslationKey } from '@/i18n/types';
-import { publicSpotName } from '@/lib/forecast-ui/spots';
+import { localizedSpotName } from '@/lib/forecast-ui/spots';
 import { HOME_CTA_ROUTES } from '@/lib/homepage/story';
 import { cn } from '@/lib/utils';
 import { DIFFICULTY_BADGE_VARIANT, type Spot } from '@/types/spot';
@@ -66,9 +66,9 @@ const CAPABILITIES: readonly Capability[] = [
 ] as const;
 
 function FeaturedSpotCard({ spot }: { spot: Spot }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [imageFailed, setImageFailed] = useState(false);
-  const displayName = publicSpotName(spot.slug, spot.name);
+  const displayName = localizedSpotName(spot, locale);
 
   return (
     <article className={styles.featuredCard}>
