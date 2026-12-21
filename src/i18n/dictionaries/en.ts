@@ -173,7 +173,7 @@ export const en = {
   'custom.picked': 'Picked point',
   'custom.viewConditions': 'View conditions',
   'custom.title': 'Conditions',
-  'custom.conditionsOnly': 'Conditions only for your own point. Score, safety and species need verified local knowledge and stay with the curated spots.',
+  'custom.conditionsOnly': 'Live conditions for your own point.',
   'custom.snapped': ({ km }: { km: string }) => `Moved ${km} km to the nearest point with sea data.`,
   'custom.tooFar': 'This point is too far from the sea. Pick a point on the coast.',
   'custom.loadError': 'Could not load conditions right now. Try again.',
@@ -198,7 +198,6 @@ export const en = {
   'custom.precipitation': 'Precipitation',
   'custom.sunrise': 'Sunrise',
   'custom.sunset': 'Sunset',
-  'custom.moonIllumination': 'Moon illumination',
   'custom.pickFirst': 'Pick a point on the map first.',
 
   'species.title': 'Species',

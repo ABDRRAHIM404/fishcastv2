@@ -41,7 +41,12 @@ function FlyToPicked({ picked }: { picked?: Coordinates | null }) {
   const map = useMap();
   useEffect(() => {
     if (picked) {
-      map.flyTo([picked.latitude, picked.longitude], Math.max(map.getZoom(), 11));
+      // Gentle zoom: keep the coast in frame around the picked pin
+      // instead of diving in until the view is mostly empty sea.
+      map.flyTo(
+        [picked.latitude, picked.longitude],
+        Math.max(map.getZoom(), 9)
+      );
     }
   }, [map, picked]);
   return null;
