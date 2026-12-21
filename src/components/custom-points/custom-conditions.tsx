@@ -39,11 +39,7 @@ function timeLabel(iso: string | null | undefined): string {
   }).format(new Date(iso));
 }
 
-/**
- * Conditions-only view for a user-picked point. No score, safety,
- * difficulty, exposure, species or AI — those need verified local
- * knowledge and belong to the curated spots.
- */
+/** Conditions-only view for a user-picked point. */
 export function CustomConditionsView({
   latitude,
   longitude,
@@ -283,13 +279,6 @@ export function CustomConditionsView({
                     label={t('custom.sunset')}
                     value={timeLabel(state.data.astronomy.data.sunset)}
                   />
-                  <MarineMetric
-                    label={t('custom.moonIllumination')}
-                    value={fmt(
-                      state.data.astronomy.data.moonIlluminationPct,
-                      '%'
-                    )}
-                  />
                 </>
               ) : null}
             </MarineCard>
@@ -300,17 +289,49 @@ export function CustomConditionsView({
               <h2 className="font-display text-h3">{t('custom.hourly')}</h2>
               <div className="mt-4 h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={chartData}>
+                  <AreaChart
+                    data={chartData}
+                    margin={{ top: 12, right: 16, bottom: 0, left: 0 }}
+                  >
                     <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
-                    <XAxis dataKey="time" minTickGap={40} fontSize={12} />
-                    <YAxis fontSize={12} width={36} />
-                    <Tooltip />
+                    <XAxis
+                      dataKey="time"
+                      minTickGap={40}
+                      fontSize={12}
+                      padding={{ left: 12, right: 12 }}
+                    />
+                    <YAxis
+                      fontSize={12}
+                      width={36}
+                      domain={[
+                        0,
+                        (dataMax: number) =>
+                          Math.max(10, Math.ceil(dataMax * 1.2)),
+                      ]}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        background: 'hsl(var(--popover))',
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '0.5rem',
+                        color: 'hsl(var(--popover-foreground))',
+                      }}
+                      labelStyle={{
+                        color: 'hsl(var(--popover-foreground))',
+                        fontWeight: 600,
+                      }}
+                      itemStyle={{
+                        color: 'hsl(var(--popover-foreground))',
+                      }}
+                      cursor={{ stroke: 'hsl(var(--border))' }}
+                    />
                     <Area
                       type="monotone"
                       dataKey="wind"
                       name={`${t('custom.wind')} (km/h)`}
-                      stroke="currentColor"
-                      fill="currentColor"
+                      stroke="#f59e0b"
+                      strokeWidth={2}
+                      fill="#f59e0b"
                       fillOpacity={0.15}
                       connectNulls
                     />
