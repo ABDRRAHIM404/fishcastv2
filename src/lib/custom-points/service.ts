@@ -12,6 +12,7 @@ import {
   type HourlyForecastSeries,
   type HourlyMarineSeries,
 } from '@/lib/marine/forecast';
+import { productDateKey } from '@/lib/time/casablanca';
 import type {
   AstronomyConditions,
   MarineSection,
@@ -33,7 +34,7 @@ import {
  *
  * A user-picked point has no verified local knowledge, so this response
  * deliberately contains no fishing score, no safety verdict, no
- * difficulty, no exposure, no species and no AI recommendation. Those
+ * difficulty, no exposure, no species. Those
  * stay exclusive to the curated spots. Astronomy score-like fields
  * (solunar / time-of-day factors) are stripped for the same reason.
  */
@@ -53,6 +54,28 @@ export interface CustomHourlyPoint {
   precipitationMm: number | null;
 }
 
+export interface CustomBestWindow {
+  start: string;
+  end: string;
+  avgWindKmh: number | null;
+  avgGustKmh: number | null;
+  avgWaveHeightM: number | null;
+  avgSwellHeightM: number | null;
+}
+
+export interface CustomDailySummary {
+  date: string;
+  windMinKmh: number | null;
+  windMaxKmh: number | null;
+  gustMaxKmh: number | null;
+  waveMaxM: number | null;
+  swellMaxM: number | null;
+  temperatureMinC: number | null;
+  temperatureMaxC: number | null;
+  precipitationMm: number | null;
+  bestWindow: CustomBestWindow | null;
+}
+
 export interface CustomConditions {
   requested: Coordinates;
   /** Grid-cell centre the data actually describes. */
@@ -66,6 +89,8 @@ export interface CustomConditions {
   tide: MarineSection<TideConditions>;
   astronomy: MarineSection<CustomAstronomy>;
   hourly: CustomHourlyPoint[];
+  bestWindow: CustomBestWindow | null;
+  daily: CustomDailySummary[];
 }
 
 export class TooFarFromCoastError extends Error {
@@ -90,7 +115,7 @@ export interface CustomConditionsDeps {
 
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const SNAP_RINGS_KM = [2, 5, 10];
-export const HOURLY_POINTS = 48;
+export const HOURLY_POINTS = 7 * 24;
 
 async function defaultHasMarineData(coords: Coordinates): Promise<boolean> {
   const raw = await fetchOpenMeteoMarine(coords.latitude, coords.longitude);
@@ -138,6 +163,100 @@ function buildHourly(
   });
 }
 
+
+function avg(values: (number | null)[]): number | null {
+  const nums = values.filter((v): v is number => v !== null && Number.isFinite(v));
+  return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null;
+}
+function minOf(values: (number | null)[]): number | null {
+  const nums = values.filter((v): v is number => v !== null && Number.isFinite(v));
+  return nums.length ? Math.min(...nums) : null;
+}
+function maxOf(values: (number | null)[]): number | null {
+  const nums = values.filter((v): v is number => v !== null && Number.isFinite(v));
+  return nums.length ? Math.max(...nums) : null;
+}
+
+/** Internal calmness ranking only — never exposed as a score. */
+function hourPenalty(point: CustomHourlyPoint): number {
+  let penalty = 0;
+  penalty += point.windSpeedKmh === null ? 0.5 : point.windSpeedKmh / 30;
+  penalty += point.windGustKmh === null ? 0.25 : point.windGustKmh / 60;
+  penalty += point.waveHeightM === null ? 0.5 : point.waveHeightM * 1.2;
+  penalty += point.swellHeightM === null ? 0.25 : point.swellHeightM;
+  penalty += (point.precipitationMm ?? 0) * 2;
+  return penalty;
+}
+
+const WINDOW_HOURS = 3;
+
+export function bestWindowForHours(
+  hours: CustomHourlyPoint[],
+  notBeforeMs = 0
+): CustomBestWindow | null {
+  let best: { points: CustomHourlyPoint[]; penalty: number } | null = null;
+  for (let i = 0; i + WINDOW_HOURS <= hours.length; i += 1) {
+    const points = hours.slice(i, i + WINDOW_HOURS);
+    if (new Date(points[0]!.time).getTime() + 3600_000 <= notBeforeMs) continue;
+    const withData = points.filter(
+      (point) => point.windSpeedKmh !== null || point.waveHeightM !== null
+    ).length;
+    if (withData < 2) continue;
+    const penalty = points.reduce((sum, point) => sum + hourPenalty(point), 0);
+    if (!best || penalty < best.penalty) best = { points, penalty };
+  }
+  if (!best) return null;
+  const start = best.points[0]!.time;
+  const end = new Date(
+    new Date(best.points[best.points.length - 1]!.time).getTime() + 3600_000
+  ).toISOString();
+  return {
+    start,
+    end,
+    avgWindKmh: avg(best.points.map((point) => point.windSpeedKmh)),
+    avgGustKmh: avg(best.points.map((point) => point.windGustKmh)),
+    avgWaveHeightM: avg(best.points.map((point) => point.waveHeightM)),
+    avgSwellHeightM: avg(best.points.map((point) => point.swellHeightM)),
+  };
+}
+
+export function summarizeDaily(
+  hourly: CustomHourlyPoint[]
+): CustomDailySummary[] {
+  const byDate = new Map<string, CustomHourlyPoint[]>();
+  for (const point of hourly) {
+    let date: string;
+    try {
+      date = productDateKey(point.time);
+    } catch {
+      continue;
+    }
+    const list = byDate.get(date) ?? [];
+    list.push(point);
+    byDate.set(date, list);
+  }
+  return [...byDate.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .slice(0, 7)
+    .map(([date, hours]) => ({
+      date,
+      windMinKmh: minOf(hours.map((h) => h.windSpeedKmh)),
+      windMaxKmh: maxOf(hours.map((h) => h.windSpeedKmh)),
+      gustMaxKmh: maxOf(hours.map((h) => h.windGustKmh)),
+      waveMaxM: maxOf(hours.map((h) => h.waveHeightM)),
+      swellMaxM: maxOf(hours.map((h) => h.swellHeightM)),
+      temperatureMinC: minOf(hours.map((h) => h.temperatureC)),
+      temperatureMaxC: maxOf(hours.map((h) => h.temperatureC)),
+      precipitationMm: (() => {
+        const nums = hours
+          .map((h) => h.precipitationMm)
+          .filter((v): v is number => v !== null && Number.isFinite(v));
+        return nums.length ? nums.reduce((a, b) => a + b, 0) : null;
+      })(),
+      bestWindow: bestWindowForHours(hours),
+    }));
+}
+
 async function defaultLoadConditions(
   coords: Coordinates,
   generatedAt: Date
@@ -182,6 +301,28 @@ async function defaultLoadConditions(
   void moonTransitScore;
   void timeOfDayScore;
 
+  // Marine series includes past_days=1; keep today onward only.
+  const todayKey = productDateKey(generatedAt);
+  const hourly = buildHourly(
+    hourlyForecast.status === 'fulfilled' ? hourlyForecast.value : null,
+    hourlyMarine.status === 'fulfilled' ? hourlyMarine.value : null
+  )
+    .filter((point) => {
+      try {
+        return productDateKey(point.time) >= todayKey;
+      } catch {
+        return false;
+      }
+    })
+    .slice(0, HOURLY_POINTS);
+  const daily = summarizeDaily(hourly);
+  const todayHours = hourly.filter((point) => {
+    try {
+      return productDateKey(point.time) === productDateKey(generatedAt);
+    } catch {
+      return false;
+    }
+  });
   return {
     generatedAt: cachedAt,
     weather,
@@ -189,10 +330,12 @@ async function defaultLoadConditions(
     waves,
     tide,
     astronomy: section(astronomy, cachedAt),
-    hourly: buildHourly(
-      hourlyForecast.status === 'fulfilled' ? hourlyForecast.value : null,
-      hourlyMarine.status === 'fulfilled' ? hourlyMarine.value : null
-    ),
+    hourly,
+    bestWindow:
+      bestWindowForHours(todayHours, generatedAt.getTime()) ??
+      daily[0]?.bestWindow ??
+      null,
+    daily,
   };
 }
 

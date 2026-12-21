@@ -15,7 +15,7 @@ export function MarineMetric({
   return (
     <div className="flex items-center justify-between gap-4 text-sm">
       <dt className="text-muted-foreground">{label}</dt>
-      <dd className="tabular-nums">{value}</dd>
+      <dd className="tabular-nums" dir="ltr">{value}</dd>
     </div>
   );
 }

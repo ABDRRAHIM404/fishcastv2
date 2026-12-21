@@ -10,9 +10,12 @@ import {
 } from './grid';
 import { createRateLimiter } from './rate-limit';
 import {
+  bestWindowForHours,
   createCustomConditionsService,
+  summarizeDaily,
   TooFarFromCoastError,
   type CustomConditionsDeps,
+  type CustomHourlyPoint,
 } from './service';
 
 describe('coordinate validation', () => {
@@ -82,6 +85,8 @@ function fakeDeps(
         tide: { status: 'error', message: 'x' } as const,
         astronomy: { status: 'error', message: 'x' } as const,
         hourly: [],
+        bestWindow: null,
+        daily: [],
       };
     }),
   };
@@ -148,6 +153,8 @@ describe('custom conditions service', () => {
     expect(Object.keys(result).sort()).toEqual(
       [
         'astronomy',
+        'bestWindow',
+        'daily',
         'generatedAt',
         'hourly',
         'requested',
@@ -159,5 +166,45 @@ describe('custom conditions service', () => {
         'wind',
       ].sort()
     );
+  });
+});
+
+
+describe('best window and daily summary', () => {
+  function hour(time: string, wind: number, swell: number): CustomHourlyPoint {
+    return {
+      time,
+      windSpeedKmh: wind,
+      windGustKmh: wind + 5,
+      waveHeightM: swell,
+      swellHeightM: swell,
+      seaLevelM: null,
+      temperatureC: 18,
+      precipitationMm: 0,
+    };
+  }
+  const hours = [
+    hour('2026-12-22T05:00:00.000Z', 30, 3),
+    hour('2026-12-22T06:00:00.000Z', 28, 3),
+    hour('2026-12-22T07:00:00.000Z', 25, 2.5),
+    hour('2026-12-22T08:00:00.000Z', 8, 1),
+    hour('2026-12-22T09:00:00.000Z', 6, 0.8),
+    hour('2026-12-22T10:00:00.000Z', 7, 0.9),
+    hour('2026-12-22T11:00:00.000Z', 20, 2),
+  ];
+
+  it('picks the calmest 3-hour window without exposing a score', () => {
+    const window = bestWindowForHours(hours);
+    expect(window?.start).toBe('2026-12-22T08:00:00.000Z');
+    expect(window?.end).toBe('2026-12-22T11:00:00.000Z');
+    expect(Object.keys(window ?? {})).not.toContain('score');
+  });
+
+  it('summarizes a day with ranges and its best window', () => {
+    const daily = summarizeDaily(hours);
+    expect(daily).toHaveLength(1);
+    expect(daily[0]?.windMinKmh).toBe(6);
+    expect(daily[0]?.windMaxKmh).toBe(30);
+    expect(daily[0]?.bestWindow?.start).toBe('2026-12-22T08:00:00.000Z');
   });
 });
