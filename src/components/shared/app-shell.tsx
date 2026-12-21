@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { LanguageSelector } from '@/components/shared/language-selector';
+import { AccountButton } from '@/components/auth/account-button';
 import { useI18n } from '@/i18n/provider';
 import {
   DESKTOP_NAVIGATION,
@@ -200,6 +201,7 @@ export function AppShell({
             ))}
           </nav>
 
+          <AccountButton compact={collapsed} className="mb-2" />
           <LanguageSelector compact={collapsed} className="mb-2" />
 
           <button
@@ -217,7 +219,7 @@ export function AppShell({
 
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md md:hidden">
-            <div className="flex h-16 items-center px-4">
+            <div className="flex h-16 items-center justify-between px-4">
               <Link href="/" className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <span className="flex size-9 items-center justify-center rounded-lg bg-primary/15 text-primary">
                   <Fish className="size-5" aria-hidden />
@@ -226,6 +228,7 @@ export function AppShell({
                   {siteConfig.name}
                 </span>
               </Link>
+              <AccountButton compact />
             </div>
           </header>
 
@@ -274,6 +277,7 @@ export function AppShell({
                   <NavigationLink key={item.href} item={item} pathname={pathname} onNavigate={() => closeMoreMenu(false)} />
                 ))}
               </nav>
+              <AccountButton className="mt-3 w-full" onNavigate={() => closeMoreMenu(false)} />
               <LanguageSelector className="mt-3" />
             </div>
           </div>
