@@ -17,6 +17,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useI18n } from '@/i18n/provider';
 import { formatCoordinates } from '@/lib/custom-points/grid';
 import type { CustomConditions } from '@/lib/custom-points/service';
+import { SavePlace } from '@/components/saved-places/save-place';
 
 type State =
   | { kind: 'loading' }
@@ -43,9 +44,12 @@ function timeLabel(iso: string | null | undefined): string {
 export function CustomConditionsView({
   latitude,
   longitude,
+  placeName,
 }: {
   latitude: number;
   longitude: number;
+  /** The fisherman's own name for this place, when opened from saved places. */
+  placeName?: string | null;
 }) {
   const { t } = useI18n();
   const [state, setState] = useState<State>({ kind: 'loading' });
@@ -90,7 +94,10 @@ export function CustomConditionsView({
     }));
   }, [state]);
 
-  const title = formatCoordinates({ latitude, longitude });
+  const title = placeName ?? formatCoordinates({ latitude, longitude });
+  const nextPath = `/forecast/custom?lat=${latitude}&lng=${longitude}${
+    placeName ? `&name=${encodeURIComponent(placeName)}` : ''
+  }`;
 
   return (
     <div className="space-y-5">
@@ -110,6 +117,8 @@ export function CustomConditionsView({
           {t('custom.conditionsOnly')}
         </p>
       </div>
+
+      <SavePlace coords={{ latitude, longitude }} nextPath={nextPath} />
 
       {state.kind === 'loading' ? (
         <div
