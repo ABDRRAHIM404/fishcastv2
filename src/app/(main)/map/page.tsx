@@ -1,5 +1,5 @@
 import { PageTransition } from '@/components/shared/motion';
-import { LazyFishingMap } from '@/components/map/lazy-fishing-map';
+import { MapExperience } from '@/components/custom-points/map-experience';
 import { getActiveSpots } from '@/lib/spots/queries';
 import type { Metadata } from 'next';
 import { createTranslator } from '@/i18n/dictionaries';
@@ -36,7 +36,7 @@ export default async function MapPage() {
         </span>
       </div>
 
-      <LazyFishingMap spots={spots} />
+      <MapExperience spots={spots} />
     </PageTransition>
   );
 }

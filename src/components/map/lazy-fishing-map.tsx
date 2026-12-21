@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Spot } from '@/types/spot';
+import type { Coordinates } from '@/lib/custom-points/grid';
 import { useI18n } from '@/i18n/provider';
 
 function MapLoading() {
@@ -41,9 +42,20 @@ const FishingMap = dynamic(
 export function LazyFishingMap({
   spots,
   className,
+  onPick,
+  picked,
 }: {
   spots: Spot[];
   className?: string;
+  onPick?: (coords: Coordinates) => void;
+  picked?: Coordinates | null;
 }) {
-  return <FishingMap spots={spots} className={cn(className)} />;
+  return (
+    <FishingMap
+      spots={spots}
+      className={cn(className)}
+      onPick={onPick}
+      picked={picked}
+    />
+  );
 }

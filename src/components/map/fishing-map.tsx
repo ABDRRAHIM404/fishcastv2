@@ -1,7 +1,14 @@
 ﻿'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+  useMap,
+  useMapEvents,
+} from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Loader2, MapPinned } from 'lucide-react';
@@ -11,10 +18,33 @@ import { cn } from '@/lib/utils';
 import { useI18n } from '@/i18n/provider';
 import { spotTypeLabel } from '@/i18n/presentation';
 import { localizedSpotName } from '@/lib/forecast-ui/spots';
+import type { Coordinates } from '@/lib/custom-points/grid';
 
 interface FishingMapProps {
   spots: Spot[];
   className?: string;
+  /** Called when the user taps anywhere on the map to pick a point. */
+  onPick?: (coords: Coordinates) => void;
+  picked?: Coordinates | null;
+}
+
+function PickHandler({ onPick }: { onPick?: (coords: Coordinates) => void }) {
+  useMapEvents({
+    click(event) {
+      onPick?.({ latitude: event.latlng.lat, longitude: event.latlng.lng });
+    },
+  });
+  return null;
+}
+
+function FlyToPicked({ picked }: { picked?: Coordinates | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (picked) {
+      map.flyTo([picked.latitude, picked.longitude], Math.max(map.getZoom(), 11));
+    }
+  }, [map, picked]);
+  return null;
 }
 
 function SpotBounds({ spots }: { spots: Spot[] }) {
@@ -47,7 +77,12 @@ function configureLeafletIconDefaults() {
   });
 }
 
-export function FishingMap({ spots, className }: FishingMapProps) {
+export function FishingMap({
+  spots,
+  className,
+  onPick,
+  picked,
+}: FishingMapProps) {
   const { locale, t } = useI18n();
   const [isReady, setIsReady] = useState(false);
 
@@ -93,8 +128,13 @@ export function FishingMap({ spots, className }: FishingMapProps) {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
-        {spots.length > 1 ? <SpotBounds spots={spots} /> : null}
+        {spots.length > 1 && !picked ? <SpotBounds spots={spots} /> : null}
+        <PickHandler onPick={onPick} />
+        <FlyToPicked picked={picked} />
         {markers}
+        {picked ? (
+          <Marker position={[picked.latitude, picked.longitude]} />
+        ) : null}
       </MapContainer>
 
       {!isReady ? (
