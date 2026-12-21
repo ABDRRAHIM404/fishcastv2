@@ -15,7 +15,6 @@ import { ArrowLeft, Cloud, Droplets, Sun, Waves, Wind } from 'lucide-react';
 import { MarineCard, MarineMetric } from '@/components/marine/marine-card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useI18n } from '@/i18n/provider';
-import { formatCoordinates } from '@/lib/custom-points/grid';
 import type { CustomConditions } from '@/lib/custom-points/service';
 import { SavePlace } from '@/components/saved-places/save-place';
 
@@ -94,7 +93,7 @@ export function CustomConditionsView({
     }));
   }, [state]);
 
-  const title = placeName ?? formatCoordinates({ latitude, longitude });
+  const title = placeName ?? t('custom.picked');
   const nextPath = `/forecast/custom?lat=${latitude}&lng=${longitude}${
     placeName ? `&name=${encodeURIComponent(placeName)}` : ''
   }`;
@@ -110,9 +109,6 @@ export function CustomConditionsView({
           {t('custom.backToMap')}
         </Link>
         <h1 className="mt-2 font-display text-h1">{title}</h1>
-        <p className="tabular-nums text-muted-foreground">
-          {formatCoordinates({ latitude, longitude })}
-        </p>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           {t('custom.conditionsOnly')}
         </p>
@@ -144,10 +140,7 @@ export function CustomConditionsView({
             <p className="rounded-2xl border border-primary/40 bg-primary/5 p-4 text-sm">
               {t('custom.snapped', {
                 km: state.data.snappedKm.toFixed(1),
-              })}{' '}
-              <span className="tabular-nums">
-                ({formatCoordinates(state.data.resolved)})
-              </span>
+              })}
             </p>
           ) : null}
 

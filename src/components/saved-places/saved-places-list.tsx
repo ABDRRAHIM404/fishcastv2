@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Bookmark, Loader2, MapPin, Pencil, Trash2 } from 'lucide-react';
+import { Bookmark, Loader2, Pencil, Trash2 } from 'lucide-react';
 import { useI18n } from '@/i18n/provider';
 import { useAuth } from '@/components/auth/auth-provider';
 import { createClient } from '@/lib/supabase/client';
 import { Skeleton } from '@/components/ui/skeleton';
-import { formatCoordinates } from '@/lib/custom-points/grid';
 import {
   deleteSavedPlace,
   listSavedPlaces,
@@ -177,10 +176,6 @@ export function SavedPlacesList() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
                     <p className="truncate font-medium">{place.name}</p>
-                    <p className="flex items-center gap-1 text-sm tabular-nums text-muted-foreground">
-                      <MapPin className="size-3.5" aria-hidden />
-                      {formatCoordinates(place)}
-                    </p>
                   </div>
                   <div className="flex items-center gap-1">
                     <Link
