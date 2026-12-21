@@ -200,7 +200,7 @@ export const ar = {
   'places.saveTitle': 'احفظ هذا المكان',
   'places.saveHint': 'أعطه اسمك الخاص — الاسم الذي تستعمله له.',
   'places.nameLabel': 'اسمك لهذا المكان',
-  'places.namePlaceholder': 'مثال: صخرتي',
+  'places.namePlaceholder': 'مثال: نقطتي',
   'places.saveButton': 'احفظ المكان',
   'places.saving': 'جارٍ الحفظ…',
   'places.saved': ({ name }: { name: string }) => `حُفظ باسم «${name}»`,
