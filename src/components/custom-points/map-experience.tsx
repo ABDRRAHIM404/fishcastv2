@@ -6,7 +6,7 @@ import { Loader2, LocateFixed, MapPin } from 'lucide-react';
 import { LazyFishingMap } from '@/components/map/lazy-fishing-map';
 import type { Spot } from '@/types/spot';
 import { useI18n } from '@/i18n/provider';
-import { formatCoordinates, type Coordinates } from '@/lib/custom-points/grid';
+import type { Coordinates } from '@/lib/custom-points/grid';
 import { SavePlace } from '@/components/saved-places/save-place';
 import {
   SavedPlacesList,
@@ -99,10 +99,7 @@ export function MapExperience({ spots }: { spots: Spot[] }) {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="flex items-center gap-2 text-sm">
               <MapPin className="size-4 text-primary" aria-hidden />
-              <span className="font-medium">{t('custom.picked')}:</span>
-              <span className="tabular-nums">
-                {formatCoordinates(picked)}
-              </span>
+              <span className="font-medium">{t('custom.picked')}</span>
             </p>
             <Link
               href={conditionsHref(picked)}
