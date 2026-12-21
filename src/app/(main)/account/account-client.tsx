@@ -6,6 +6,7 @@ import { Loader2, LogOut } from 'lucide-react';
 import { useI18n } from '@/i18n/provider';
 import { useAuth } from '@/components/auth/auth-provider';
 import { accountInitial } from '@/lib/auth/auth';
+import { SavedPlacesList } from '@/components/saved-places/saved-places-list';
 import { useState } from 'react';
 
 export function AccountClient() {
@@ -44,7 +45,7 @@ export function AccountClient() {
     : null;
 
   return (
-    <div className="mx-auto w-full max-w-md">
+    <div className="mx-auto w-full max-w-2xl space-y-5">
       <h1 className="font-display text-h2">{t('auth.account')}</h1>
       <div className="mt-6 flex items-center gap-3 rounded-2xl border border-border bg-card p-4">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/20 text-lg font-semibold text-primary">
@@ -59,6 +60,7 @@ export function AccountClient() {
           ) : null}
         </div>
       </div>
+      <SavedPlacesList />
       <button
         type="button"
         disabled={signingOut}

@@ -5,6 +5,7 @@ import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Spot } from '@/types/spot';
 import type { Coordinates } from '@/lib/custom-points/grid';
+import type { SavedPlace } from '@/lib/saved-places/saved-places';
 import { useI18n } from '@/i18n/provider';
 
 function MapLoading() {
@@ -44,11 +45,13 @@ export function LazyFishingMap({
   className,
   onPick,
   picked,
+  savedPlaces,
 }: {
   spots: Spot[];
   className?: string;
   onPick?: (coords: Coordinates) => void;
   picked?: Coordinates | null;
+  savedPlaces?: SavedPlace[];
 }) {
   return (
     <FishingMap
@@ -56,6 +59,7 @@ export function LazyFishingMap({
       className={cn(className)}
       onPick={onPick}
       picked={picked}
+      savedPlaces={savedPlaces}
     />
   );
 }

@@ -19,6 +19,10 @@ import { useI18n } from '@/i18n/provider';
 import { spotTypeLabel } from '@/i18n/presentation';
 import { localizedSpotName } from '@/lib/forecast-ui/spots';
 import type { Coordinates } from '@/lib/custom-points/grid';
+import {
+  savedPlaceHref,
+  type SavedPlace,
+} from '@/lib/saved-places/saved-places';
 
 interface FishingMapProps {
   spots: Spot[];
@@ -26,7 +30,16 @@ interface FishingMapProps {
   /** Called when the user taps anywhere on the map to pick a point. */
   onPick?: (coords: Coordinates) => void;
   picked?: Coordinates | null;
+  /** The signed-in user's own named places, shown as amber pins. */
+  savedPlaces?: SavedPlace[];
 }
+
+const savedPlaceIcon = L.divIcon({
+  className: '',
+  html: '<div style="width:26px;height:26px;border-radius:9999px;background:#f59e0b;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;line-height:1">★</div>',
+  iconSize: [26, 26],
+  iconAnchor: [13, 13],
+});
 
 function PickHandler({ onPick }: { onPick?: (coords: Coordinates) => void }) {
   useMapEvents({
@@ -87,6 +100,7 @@ export function FishingMap({
   className,
   onPick,
   picked,
+  savedPlaces = [],
 }: FishingMapProps) {
   const { locale, t } = useI18n();
   const [isReady, setIsReady] = useState(false);
@@ -137,6 +151,22 @@ export function FishingMap({
         <PickHandler onPick={onPick} />
         <FlyToPicked picked={picked} />
         {markers}
+        {savedPlaces.map((place) => (
+          <Marker
+            key={place.id}
+            position={[place.latitude, place.longitude]}
+            icon={savedPlaceIcon}
+          >
+            <Popup>
+              <div className="space-y-1 text-sm">
+                <p className="font-semibold">{place.name}</p>
+                <a className="text-primary underline" href={savedPlaceHref(place)}>
+                  {t('places.viewConditions')}
+                </a>
+              </div>
+            </Popup>
+          </Marker>
+        ))}
         {picked ? (
           <Marker position={[picked.latitude, picked.longitude]} />
         ) : null}

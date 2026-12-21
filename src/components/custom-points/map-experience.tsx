@@ -7,6 +7,12 @@ import { LazyFishingMap } from '@/components/map/lazy-fishing-map';
 import type { Spot } from '@/types/spot';
 import { useI18n } from '@/i18n/provider';
 import { formatCoordinates, type Coordinates } from '@/lib/custom-points/grid';
+import { SavePlace } from '@/components/saved-places/save-place';
+import {
+  SavedPlacesList,
+  useSavedPlaces,
+} from '@/components/saved-places/saved-places-list';
+import { useAuth } from '@/components/auth/auth-provider';
 
 function conditionsHref(coords: Coordinates): string {
   const params = new URLSearchParams({
@@ -17,12 +23,13 @@ function conditionsHref(coords: Coordinates): string {
 }
 
 /**
- * Map + custom-point picking (step 1): tap anywhere or use GPS, then
- * view conditions for that point. Saving/naming places comes later
- * with accounts — not in this step.
+ * Map + custom-point picking: tap anywhere or use GPS, view conditions,
+ * and save the point with your own name (step 3, per account).
  */
 export function MapExperience({ spots }: { spots: Spot[] }) {
   const { t } = useI18n();
+  const { user } = useAuth();
+  const { places } = useSavedPlaces();
   const [picked, setPicked] = useState<Coordinates | null>(null);
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState(false);
@@ -52,7 +59,12 @@ export function MapExperience({ spots }: { spots: Spot[] }) {
 
   return (
     <div className="space-y-5">
-      <LazyFishingMap spots={spots} onPick={setPicked} picked={picked} />
+      <LazyFishingMap
+        spots={spots}
+        onPick={setPicked}
+        picked={picked}
+        savedPlaces={places}
+      />
 
       <section className="surface-glass rounded-2xl border border-border/60 p-4 shadow-premium sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -101,6 +113,12 @@ export function MapExperience({ spots }: { spots: Spot[] }) {
           </div>
         ) : null}
       </section>
+
+      {picked ? (
+        <SavePlace coords={picked} nextPath={conditionsHref(picked)} />
+      ) : null}
+
+      {user ? <SavedPlacesList /> : null}
     </div>
   );
 }
