@@ -70,11 +70,13 @@ function FlyToPicked({ picked }: { picked?: Coordinates | null }) {
   const map = useMap();
   useEffect(() => {
     if (picked) {
-      // Gentle zoom: keep the coast in frame around the picked pin
-      // instead of diving in until the view is mostly empty sea.
+      // Zoom in enough that the 1 km same-conditions circle around the
+      // pin is clearly visible (at the regional zoom it is a tiny dot).
+      // Never zoom out if the user is already closer than that.
       map.flyTo(
         [picked.latitude, picked.longitude],
-        Math.max(map.getZoom(), 9)
+        Math.max(map.getZoom(), 13),
+        { duration: 0.8 }
       );
     }
   }, [map, picked]);
