@@ -55,7 +55,7 @@ FishCast V1 only covers:
 * Sidi R'bat
 * Tifnit
 * Douira
-* Am9erss (stored as `massa` in the existing database)
+* Amkerss (stored as `massa` in the existing database)
 * Sidi Boulfdail
 * Aglou
 

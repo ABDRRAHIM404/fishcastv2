@@ -17,7 +17,7 @@ import { SpotGuide } from '@/components/spot/spot-guide';
 import { SpotHero } from '@/components/spot/spot-hero';
 import { Button } from '@/components/ui/button';
 import type { ForecastInterval, ForecastScope, ForecastView } from '@/lib/forecast-ui/types';
-import { publicSpotName } from '@/lib/forecast-ui/spots';
+import { localizedSpotName } from '@/lib/forecast-ui/spots';
 import type { SpotPhoto } from '@/lib/spots/photos';
 import {
   spotPageSectionOrDefault,
@@ -66,7 +66,7 @@ export function SpotPageExperience({
   initialScope,
   spots,
 }: Props) {
-  const { direction, t } = useI18n();
+  const { direction, locale, t } = useI18n();
   const [section, setSection] = useState(initialSection);
   const [forecastIntent, setForecastIntent] =
     useState<ForecastNavigationIntent>({ token: 0 });
@@ -77,7 +77,7 @@ export function SpotPageExperience({
   } | null>(null);
   const displaySpot = {
     ...spot,
-    name: publicSpotName(spot.slug, spot.name),
+    name: localizedSpotName(spot, locale),
   };
 
   useEffect(() => setPendingSpot(null), [spot.slug]);

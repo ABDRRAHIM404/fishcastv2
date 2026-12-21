@@ -7,9 +7,10 @@ import { Button } from '@/components/ui/button';
 import { useLocalFavorites } from '@/hooks/use-local-favorites';
 import type { Spot } from '@/types/spot';
 import { useI18n } from '@/i18n/provider';
+import { localizedSpotName } from '@/lib/forecast-ui/spots';
 
 export function FavoritesClient({ spots }: { spots: Spot[] }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const {
     status,
     error,
@@ -72,14 +73,14 @@ export function FavoritesClient({ spots }: { spots: Spot[] }) {
                 href={`/spots/${spot.slug}`}
                 className="min-w-0 flex-1 truncate font-medium hover:text-primary"
               >
-                {spot.name}
+                {localizedSpotName(spot, locale)}
               </Link>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => removeFavorite(spot.id)}
-                aria-label={t('favourites.removeLabel', { spot: spot.name })}
+                aria-label={t('favourites.removeLabel', { spot: localizedSpotName(spot, locale) })}
               >
                 {t('common.remove')}
               </Button>

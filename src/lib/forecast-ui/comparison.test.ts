@@ -10,7 +10,7 @@ function item(
   completeness = 100
 ): ForecastComparisonItem {
   return {
-    spot: { id: name, slug: name, name, displayName: name },
+    spot: { id: name, slug: name, name, nameAr: null, nameFr: null, displayName: name },
     timestamp: '2026-08-02T12:00:00.000Z',
     fishing: {
       score,

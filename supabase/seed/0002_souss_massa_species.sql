@@ -440,7 +440,7 @@ from (values
   ('douira', '33333333-0000-0000-0000-000000000009', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'occasional', 'Small-spotted catshark on bottom rigs after dark.'),
   ('douira', '33333333-0000-0000-0000-000000000008', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',   'Comber (الصنور) on the rocky patches.'),
 
-  -- ── Am9erss (open sandy beach) ─────────────────────────────────────────────
+  -- ── Amkerss (open sandy beach) ─────────────────────────────────────────────
   ('massa', '33333333-0000-0000-0000-000000000001', '{4,5,6,7,8,9}'::smallint[],        'common',     'Corbina in the surf on rising tides along the open sand.'),
   ('massa', '33333333-0000-0000-0000-000000000040', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Mullet year-round in the surf.'),
   ('massa', '33333333-0000-0000-0000-000000000006', '{1,2,3,10,11,12}'::smallint[],     'common',     'Sea bass hunting the sandbars in cooler months.'),

@@ -9,7 +9,10 @@ import { Badge } from '@/components/ui/badge';
 import { fadeInUp } from '@/components/shared/motion';
 import { DIFFICULTY_BADGE_VARIANT, type Spot } from '@/types/spot';
 import { cn } from '@/lib/utils';
-import { publicSpotName } from '@/lib/forecast-ui/spots';
+import {
+  localizedSpotDescription,
+  localizedSpotName,
+} from '@/lib/forecast-ui/spots';
 import { useI18n } from '@/i18n/provider';
 import { difficultyLabel, spotTypeLabel } from '@/i18n/presentation';
 
@@ -27,8 +30,9 @@ export function SpotListCard({
   href?: string;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
-  const { t } = useI18n();
-  const displayName = publicSpotName(spot.slug, spot.name);
+  const { locale, t } = useI18n();
+  const displayName = localizedSpotName(spot, locale);
+  const description = localizedSpotDescription(spot, locale);
   return (
     <motion.div variants={fadeInUp} whileHover={{ y: -4 }}>
       <Link
@@ -67,9 +71,9 @@ export function SpotListCard({
               {spot.province ? ` · ${spot.province}` : ''}
             </p>
           ) : null}
-          {spot.description ? (
+          {description ? (
             <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
-              {spot.description}
+              {description}
             </p>
           ) : null}
         </div>

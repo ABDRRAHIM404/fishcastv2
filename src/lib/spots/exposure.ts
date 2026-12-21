@@ -74,13 +74,13 @@ export const SPOT_EXPOSURE_PROFILES: Readonly<
   },
   massa: {
     slug: 'massa',
-    aliases: ['Massa', 'Am9erss'],
+    aliases: ['Massa', 'Amkerss'],
     seawardBearingDeg: 270,
     verification: 'unverified-editorial',
     staticHazards: ['currents', 'shifting sandbars'],
     shelteredFrom: null,
     editorialNote:
-      'Unverified repository conflict: the spot row is Massa while species seed comments call it Am9erss. Exposure and identity require local editorial verification.',
+      'Unverified repository conflict: the spot row is Massa while species seed comments call it Amkerss. Exposure and identity require local editorial verification.',
   },
   'sidi-boulfdail': {
     slug: 'sidi-boulfdail',

@@ -10,7 +10,7 @@ import type { Spot } from '@/types/spot';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/i18n/provider';
 import { spotTypeLabel } from '@/i18n/presentation';
-import { publicSpotName } from '@/lib/forecast-ui/spots';
+import { localizedSpotName } from '@/lib/forecast-ui/spots';
 
 interface FishingMapProps {
   spots: Spot[];
@@ -48,7 +48,7 @@ function configureLeafletIconDefaults() {
 }
 
 export function FishingMap({ spots, className }: FishingMapProps) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export function FishingMap({ spots, className }: FishingMapProps) {
         <Marker key={spot.id} position={[spot.latitude, spot.longitude]}>
           <Popup>
             <div className="space-y-1 text-sm">
-              <p className="font-semibold">{publicSpotName(spot.slug, spot.name)}</p>
+              <p className="font-semibold">{localizedSpotName(spot, locale)}</p>
               <p className="text-muted-foreground">{spotTypeLabel(t, spot.spotType)}</p>
               <a className="text-primary underline" href={`/spots/${spot.slug}`}>
                 {t('map.viewSpot')}
@@ -71,7 +71,7 @@ export function FishingMap({ spots, className }: FishingMapProps) {
           </Popup>
         </Marker>
       )),
-    [spots, t]
+    [spots, locale, t]
   );
 
   return (
