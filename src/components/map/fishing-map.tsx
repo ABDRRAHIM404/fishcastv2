@@ -5,6 +5,7 @@ import {
   MapContainer,
   TileLayer,
   Marker,
+  Circle,
   Popup,
   useMap,
   useMapEvents,
@@ -33,6 +34,21 @@ interface FishingMapProps {
   /** The signed-in user's own named places, shown as amber pins. */
   savedPlaces?: SavedPlace[];
 }
+
+/** Picked point: big orange teardrop with a pulsing ring, unmistakable
+ * next to the blue spot pins and amber saved ★ pins. */
+const pickedIcon = L.divIcon({
+  className: '',
+  html:
+    '<style>@keyframes fishcast-picked-pulse{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.9);opacity:0}}</style>' +
+    '<div style="position:relative;width:38px;height:46px">' +
+    '<div style="position:absolute;left:50%;bottom:0;width:34px;height:34px;margin-left:-17px;border-radius:9999px;background:rgba(249,115,22,.45);animation:fishcast-picked-pulse 1.4s ease-out infinite"></div>' +
+    '<div style="position:absolute;left:50%;top:0;width:32px;height:32px;margin-left:-16px;background:#f97316;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 3px 8px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center">' +
+    '<div style="width:11px;height:11px;border-radius:9999px;background:#fff"></div>' +
+    '</div></div>',
+  iconSize: [38, 46],
+  iconAnchor: [19, 44],
+});
 
 const savedPlaceIcon = L.divIcon({
   className: '',
@@ -168,7 +184,23 @@ export function FishingMap({
           </Marker>
         ))}
         {picked ? (
-          <Marker position={[picked.latitude, picked.longitude]} />
+          <>
+            <Circle
+              center={[picked.latitude, picked.longitude]}
+              radius={1000}
+              pathOptions={{
+                color: '#f97316',
+                weight: 2,
+                fillColor: '#f97316',
+                fillOpacity: 0.12,
+              }}
+            />
+            <Marker
+              position={[picked.latitude, picked.longitude]}
+              icon={pickedIcon}
+              zIndexOffset={1000}
+            />
+          </>
         ) : null}
       </MapContainer>
 

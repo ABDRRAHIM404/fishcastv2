@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { Loader2, LocateFixed, MapPin } from 'lucide-react';
 import { LazyFishingMap } from '@/components/map/lazy-fishing-map';
@@ -33,6 +33,7 @@ export function MapExperience({ spots }: { spots: Spot[] }) {
   const [picked, setPicked] = useState<Coordinates | null>(null);
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState(false);
+  const saveRef = useRef<HTMLDivElement>(null);
 
   function nearMe() {
     if (!navigator.geolocation) {
@@ -58,61 +59,79 @@ export function MapExperience({ spots }: { spots: Spot[] }) {
   }
 
   return (
-    <div className="space-y-5">
-      <LazyFishingMap
-        spots={spots}
-        onPick={setPicked}
-        picked={picked}
-        savedPlaces={places}
-      />
-
-      <section className="surface-glass rounded-2xl border border-border/60 p-4 shadow-premium sm:p-5">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="font-display text-h3">{t('custom.pickTitle')}</h2>
-            <p className="text-sm text-muted-foreground">
-              {t('custom.pickHint')}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={nearMe}
-            disabled={locating}
-            className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition hover:border-primary/60 disabled:opacity-60"
-          >
-            {locating ? (
-              <Loader2 className="size-4 animate-spin" aria-hidden />
-            ) : (
-              <LocateFixed className="size-4" aria-hidden />
-            )}
-            {locating ? t('custom.locating') : t('custom.nearMe')}
-          </button>
-        </div>
-
-        {locationError ? (
-          <p className="mt-3 text-sm text-destructive">
-            {t('custom.locationError')}
+    <div className="space-y-4">
+      <section className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="font-display text-h3">{t('custom.pickTitle')}</h2>
+          <p className="text-sm text-muted-foreground">
+            {t('custom.pickHint')}
           </p>
-        ) : null}
-
-        {picked ? (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="flex items-center gap-2 text-sm">
-              <MapPin className="size-4 text-primary" aria-hidden />
-              <span className="font-medium">{t('custom.picked')}</span>
+          {locationError ? (
+            <p className="mt-2 text-sm text-destructive">
+              {t('custom.locationError')}
             </p>
-            <Link
-              href={conditionsHref(picked)}
-              className="rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
-            >
-              {t('custom.viewConditions')}
-            </Link>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
+        <button
+          type="button"
+          onClick={nearMe}
+          disabled={locating}
+          className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium transition hover:border-primary/60 disabled:opacity-60"
+        >
+          {locating ? (
+            <Loader2 className="size-4 animate-spin" aria-hidden />
+          ) : (
+            <LocateFixed className="size-4" aria-hidden />
+          )}
+          {locating ? t('custom.locating') : t('custom.nearMe')}
+        </button>
       </section>
 
+      <div className="relative">
+        <LazyFishingMap
+          spots={spots}
+          onPick={setPicked}
+          picked={picked}
+          savedPlaces={places}
+        />
+
+        {picked ? (
+          <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[1100] flex justify-center">
+            <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-2xl border border-border/70 bg-background/95 px-4 py-3 shadow-premium backdrop-blur">
+              <p className="flex items-center gap-1.5 text-sm font-medium">
+                <MapPin className="size-4 text-orange-500" aria-hidden />
+                {t('custom.picked')}
+                <span className="text-xs font-normal text-muted-foreground">
+                  {t('custom.sameWithin1km')}
+                </span>
+              </p>
+              <Link
+                href={conditionsHref(picked)}
+                className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90"
+              >
+                {t('custom.chooseSpot')}
+              </Link>
+              <button
+                type="button"
+                onClick={() =>
+                  saveRef.current?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center',
+                  })
+                }
+                className="rounded-full border border-border px-4 py-2 text-sm font-medium transition hover:border-primary/60"
+              >
+                {t('places.saveTitle')}
+              </button>
+            </div>
+          </div>
+        ) : null}
+      </div>
+
       {picked ? (
-        <SavePlace coords={picked} nextPath={conditionsHref(picked)} />
+        <div ref={saveRef}>
+          <SavePlace coords={picked} nextPath={conditionsHref(picked)} />
+        </div>
       ) : null}
 
       {user ? <SavedPlacesList /> : null}

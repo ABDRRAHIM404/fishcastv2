@@ -164,6 +164,8 @@ export const fr = {
   'custom.locationError': 'Position introuvable. Touchez la carte à la place.',
   'custom.picked': 'Point choisi',
   'custom.viewConditions': 'Voir les conditions',
+  'custom.chooseSpot': 'Choisir ce point',
+  'custom.sameWithin1km': 'Mêmes conditions dans 1 km',
   'custom.title': 'Conditions',
   'custom.conditionsOnly': 'Conditions en direct pour votre point.',
   'custom.snapped': ({ km }: { km: string }) => `Déplacé de ${km} km vers le point le plus proche avec des données marines.`,

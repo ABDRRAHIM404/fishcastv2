@@ -170,6 +170,8 @@ export const ar = {
   'custom.locationError': 'تعذّر الحصول على موقعك. المس الخريطة بدلاً من ذلك.',
   'custom.picked': 'النقطة المختارة',
   'custom.viewConditions': 'عرض الظروف',
+  'custom.chooseSpot': 'اختر هذه النقطة',
+  'custom.sameWithin1km': 'نفس الظروف ضمن 1 كم',
   'custom.title': 'الظروف',
   'custom.conditionsOnly': 'الظروف الحالية لنقطتك الخاصة.',
   'custom.snapped': ({ km }: { km: string }) => `نُقلت النقطة ${km} كم إلى أقرب نقطة فيها بيانات بحرية.`,

@@ -172,6 +172,8 @@ export const en = {
   'custom.locationError': 'Could not get your location. Tap the map instead.',
   'custom.picked': 'Picked point',
   'custom.viewConditions': 'View conditions',
+  'custom.chooseSpot': 'Choose this spot',
+  'custom.sameWithin1km': 'Same conditions within 1 km',
   'custom.title': 'Conditions',
   'custom.conditionsOnly': 'Live conditions for your own point.',
   'custom.snapped': ({ km }: { km: string }) => `Moved ${km} km to the nearest point with sea data.`,
