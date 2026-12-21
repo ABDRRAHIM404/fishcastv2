@@ -194,7 +194,7 @@ export const fr = {
   'places.saveTitle': 'Enregistrer ce lieu',
   'places.saveHint': 'Donnez-lui votre propre nom — celui que vous utilisez.',
   'places.nameLabel': 'Votre nom pour ce lieu',
-  'places.namePlaceholder': 'ex. Mon rocher',
+  'places.namePlaceholder': 'ex. Mon point',
   'places.saveButton': 'Enregistrer',
   'places.saving': 'Enregistrement…',
   'places.saved': ({ name }: { name: string }) => `Enregistré sous « ${name} »`,

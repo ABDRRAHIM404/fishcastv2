@@ -42,7 +42,7 @@ function fakeClient(result: { data?: unknown; error?: unknown; count?: number })
 
 describe('validatePlaceName', () => {
   it('trims and accepts a fisherman name', () => {
-    expect(validatePlaceName('  My rock  ')).toEqual({ ok: true, name: 'My rock' });
+    expect(validatePlaceName('  My point  ')).toEqual({ ok: true, name: 'My point' });
   });
   it('rejects empty and whitespace-only names', () => {
     expect(validatePlaceName('')).toEqual({ ok: false, error: 'empty' });
@@ -67,15 +67,15 @@ describe('cap logic', () => {
 
 describe('savedPlaceHref / parsePlaceNameParam', () => {
   it('builds a conditions link carrying their name', () => {
-    const href = savedPlaceHref({ name: 'My rock', latitude: 30.42, longitude: -9.62 });
+    const href = savedPlaceHref({ name: 'My point', latitude: 30.42, longitude: -9.62 });
     expect(href).toContain('/forecast/custom?');
     expect(href).toContain('lat=30.42');
-    expect(href).toContain('name=My+rock');
+    expect(href).toContain('name=My+point');
   });
   it('sanitizes the name param', () => {
     expect(parsePlaceNameParam(null)).toBeNull();
     expect(parsePlaceNameParam('  ')).toBeNull();
-    expect(parsePlaceNameParam('  My rock ')).toBe('My rock');
+    expect(parsePlaceNameParam('  My point ')).toBe('My point');
     expect(parsePlaceNameParam('x'.repeat(200))).toHaveLength(80);
   });
 });
@@ -106,13 +106,13 @@ describe('ownership scoping in code', () => {
       count: 3,
       data: {
         id: 'p1',
-        name: 'My rock',
+        name: 'My point',
         latitude: 30.42,
         longitude: -9.62,
         created_at: '2026-12-21T20:00:00Z',
       },
     });
-    const result = await savePlace(client, 'user-a', 'My rock', {
+    const result = await savePlace(client, 'user-a', 'My point', {
       latitude: 30.42,
       longitude: -9.62,
     });
@@ -122,7 +122,7 @@ describe('ownership scoping in code', () => {
 
   it('save refuses at the cap without inserting', async () => {
     const { client, builder } = fakeClient({ count: MAX_SAVED_PLACES });
-    const result = await savePlace(client, 'user-a', 'My rock', {
+    const result = await savePlace(client, 'user-a', 'My point', {
       latitude: 30.42,
       longitude: -9.62,
     });

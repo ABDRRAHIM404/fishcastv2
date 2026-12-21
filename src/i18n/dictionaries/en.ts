@@ -202,7 +202,7 @@ export const en = {
   'places.saveTitle': 'Save this place',
   'places.saveHint': 'Give it your own name — the name you use for it.',
   'places.nameLabel': 'Your name for this place',
-  'places.namePlaceholder': 'e.g. My rock',
+  'places.namePlaceholder': 'e.g. My point',
   'places.saveButton': 'Save place',
   'places.saving': 'Saving…',
   'places.saved': ({ name }: { name: string }) => `Saved as “${name}”`,
