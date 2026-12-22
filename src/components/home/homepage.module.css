@@ -162,7 +162,7 @@
   position: relative; display: block; width: 100%; height: 100%;
   transform-style: preserve-3d; transition: transform 0.55s ease;
 }
-.speciesCard:hover .speciesInner, .speciesCard:focus-visible .speciesInner { transform: rotateY(180deg); }
+.speciesCard:hover .speciesInner, .speciesCard:focus-visible .speciesInner, .speciesFlipped .speciesInner { transform: rotateY(180deg); }
 .speciesFront, .speciesBack {
   position: absolute; inset: 0; border-radius: 1.3rem; overflow: hidden;
   border: 1px solid var(--line); backface-visibility: hidden;
@@ -177,29 +177,27 @@
 .speciesBack strong { font-size: 1.25rem; text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
 .speciesBack span { color: hsl(200 25% 82%); font-weight: 600; }
 .speciesBack em { color: hsl(200 20% 72%); font-size: 0.85rem; }
-.speciesShade {
-  position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(3, 10, 17, 0.94) 0%, rgba(3, 10, 17, 0.62) 42%, transparent 72%);
-}
-.speciesName {
-  position: absolute; inset-inline: 0.9rem; bottom: 0.8rem;
-  display: flex; flex-direction: column; gap: 0.1rem; color: #fff;
-  text-shadow: 0 1px 10px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.95);
-}
-.speciesName strong { font-size: 1.1rem; line-height: 1.2; }
-.speciesName span { font-size: 0.85rem; font-weight: 600; color: hsl(200 30% 90%); }
 
 /* Final + footer */
 .final {
   padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent))); color: hsl(var(--primary-foreground));
+  background:
+    radial-gradient(120% 140% at 85% 0%, hsl(190 85% 22% / 0.55), transparent 55%),
+    linear-gradient(135deg, hsl(205 55% 10%), hsl(195 60% 14%) 55%, hsl(185 65% 16%));
+  color: hsl(200 40% 96%);
+  border-block: 1px solid var(--line);
 }
 .finalTitle {
   max-width: 42rem; font-size: clamp(2rem, 5.5vw, 3.4rem);
   line-height: 1.05; font-weight: 800; letter-spacing: -0.025em;
 }
-.final p { margin-top: 0.9rem; font-size: 1.1rem; font-weight: 600; }
-.final .ctaDark { margin-top: 1.75rem; }
+.final p { margin-top: 0.9rem; font-size: 1.1rem; font-weight: 600; color: hsl(200 30% 84%); }
+.final .ctaDark {
+  margin-top: 1.75rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.final .ctaDark:hover { background: hsl(var(--accent)); }
 .footer {
   display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center;
   padding: 1.6rem clamp(1.25rem, 5vw, 4rem);
@@ -269,30 +267,103 @@
   background: var(--orange); border: 3px solid hsl(202 47% 6%);
 }
 
-/* Fish jump over section, right to left */
+/* Fish jump over section, right to left — clear parabolic arc, inside padding */
 .band { position: relative; }
-.jumpZone { position: absolute; inset-inline: 0; top: -0.6rem; height: 0; pointer-events: none; }
+.jumpZone {
+  position: absolute;
+  inset-inline: clamp(1.25rem, 5vw, 4rem);
+  top: -0.4rem;
+  height: 0;
+  pointer-events: none;
+  z-index: 5;
+}
 .jumpFish {
-  position: absolute; right: 6%; top: 0; font-size: 2rem; opacity: 0;
-  transform: scaleX(-1);
+  position: absolute;
+  left: 82%;
+  top: 0;
+  width: clamp(84px, 16vw, 128px);
+  opacity: 0;
+  transform: translate(-50%, 18px) rotate(28deg) scale(0.92);
+  filter: drop-shadow(0 10px 14px rgba(2, 20, 30, 0.45));
 }
-.jumping { will-change: transform, opacity; animation: fishJump 1.5s cubic-bezier(0.3, 0.6, 0.4, 1) forwards; }
+.jumpFishSvg { display: block; width: 100%; height: auto; overflow: visible; }
+.jumpTail { transform-origin: 88px 32px; }
+.jumpFin { transform-origin: 40px 40px; }
+.jumping { will-change: transform, opacity, left; animation: fishJump 1.4s cubic-bezier(0.33, 0.55, 0.45, 1) forwards; }
+.jumping .jumpTail { animation: tailWiggle 0.22s ease-in-out infinite alternate; }
+.jumping .jumpFin { animation: finWiggle 0.3s ease-in-out infinite alternate; }
+@keyframes tailWiggle { from { transform: rotate(-9deg); } to { transform: rotate(10deg); } }
+@keyframes finWiggle { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+/* left% keeps the whole arc inside the section padding — no edge clipping.
+   Rotate: nose up while rising (head points left), nose down while falling. */
 @keyframes fishJump {
-  0% { opacity: 0; transform: translate(0, 26px) scaleX(-1) rotate(24deg); }
-  12% { opacity: 1; }
-  45% { transform: translate(-38vw, -74px) scaleX(-1) rotate(-6deg); }
-  82% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-76vw, 30px) scaleX(-1) rotate(-38deg); }
+  0%   { opacity: 0; left: 84%; transform: translate(-50%, 26px) rotate(34deg) scale(0.9); }
+  8%   { opacity: 1; left: 79%; transform: translate(-50%, 2px) rotate(30deg) scale(0.97); }
+  22%  { opacity: 1; left: 68%; transform: translate(-50%, -52px) rotate(20deg) scale(1.03); }
+  38%  { opacity: 1; left: 56%; transform: translate(-50%, -84px) rotate(8deg) scale(1.08); }
+  50%  { opacity: 1; left: 47%; transform: translate(-50%, -94px) rotate(0deg) scale(1.1); }
+  62%  { opacity: 1; left: 38%; transform: translate(-50%, -84px) rotate(-10deg) scale(1.08); }
+  78%  { opacity: 1; left: 26%; transform: translate(-50%, -48px) rotate(-22deg) scale(1.02); }
+  92%  { opacity: 1; left: 17%; transform: translate(-50%, 0px) rotate(-32deg) scale(0.96); }
+  100% { opacity: 0; left: 13%; transform: translate(-50%, 28px) rotate(-40deg) scale(0.9); }
 }
-.splash {
-  position: absolute; left: calc(24vw - 6%); top: 34px; width: 14px; height: 14px;
-  border: 2.5px solid var(--orange); border-radius: 50%; opacity: 0;
+/* soft shadow travelling under the fish, shrinking at the top of the arc */
+.jumpShadow {
+  position: absolute;
+  left: 84%;
+  top: 30px;
+  width: clamp(64px, 12vw, 96px);
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(2, 18, 28, 0.5), transparent 70%);
+  opacity: 0;
+  transform: translateX(-50%) scaleX(0.7);
 }
-.splash2 { animation-delay: 0.18s !important; }
-.splashing { animation: splashRing 0.9s ease-out 1.18s forwards; }
+.jumpShadowActive { animation: jumpShadow 1.4s cubic-bezier(0.33, 0.55, 0.45, 1) forwards; }
+@keyframes jumpShadow {
+  0%   { opacity: 0; left: 84%; transform: translateX(-50%) scaleX(0.7); }
+  10%  { opacity: 0.75; left: 78%; transform: translateX(-50%) scaleX(0.85); }
+  50%  { opacity: 0.35; left: 47%; transform: translateX(-50%) scaleX(0.5); }
+  90%  { opacity: 0.75; left: 17%; transform: translateX(-50%) scaleX(0.85); }
+  100% { opacity: 0; left: 13%; transform: translateX(-50%) scaleX(0.7); }
+}
+/* Splashes: droplets + rings where the fish leaves (right) and lands (left) */
+.splashGroup { position: absolute; top: 26px; width: 0; height: 0; }
+.splashExit { left: 82%; }
+.splashLand { left: 15%; }
+.splashRing {
+  position: absolute;
+  left: 0; top: 0;
+  width: 18px; height: 10px;
+  border: 2.5px solid hsl(var(--primary));
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+}
+.splashRing2 { border-color: hsl(var(--accent)); }
+.splashDrop {
+  position: absolute;
+  left: 0; top: 0;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: #7dd3fc;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+.splashExit.splashActive .splashRing { animation: splashRing 0.75s ease-out 0.05s forwards; }
+.splashExit.splashActive .splashRing2 { animation: splashRing 0.75s ease-out 0.2s forwards; }
+.splashExit.splashActive .splashDrop { animation: splashDrop 0.62s ease-out calc(0.03s + var(--drop-delay, 0s)) forwards; }
+.splashLand.splashActive .splashRing { animation: splashRing 0.8s ease-out 1.22s forwards; }
+.splashLand.splashActive .splashRing2 { animation: splashRing 0.8s ease-out 1.38s forwards; }
+.splashLand.splashActive .splashDrop { animation: splashDrop 0.66s ease-out calc(1.2s + var(--drop-delay, 0s)) forwards; }
 @keyframes splashRing {
-  0% { opacity: 0.9; transform: scale(0.4); }
-  100% { opacity: 0; transform: scale(3.4); }
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(3.6, 2.2); }
+}
+@keyframes splashDrop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  18% { opacity: 1; }
+  55% { opacity: 1; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx) * 1.25), calc(-50% + 12px)) scale(0.7); }
 }
 .spotFish {
   position: absolute; top: 0.8rem; inset-inline-end: 1rem; font-size: 1.3rem;
@@ -310,7 +381,7 @@
 @keyframes swim { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-9px) rotate(6deg); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .jumping, .splashing, .bobber, .baitFish, .bubbles circle, .school span { animation: none !important; }
-  .jumpFish { display: none; }
+  .jumping, .jumpShadowActive, .splashActive .splashRing, .splashActive .splashDrop, .jumpTail, .jumpFin, .bobber, .baitFish, .bubbles circle, .school span { animation: none !important; }
+  .jumpFish, .jumpShadow, .splashGroup { display: none; }
   .rodGroup, .hookGroup { transition: none; }
 }
