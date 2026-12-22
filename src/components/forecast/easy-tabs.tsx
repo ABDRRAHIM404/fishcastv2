@@ -81,7 +81,7 @@ function MiniStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-muted/20 px-3 py-2 text-center">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-0.5 font-semibold tabular-nums" dir="ltr">{value}</p>
+      <p className="mt-0.5 whitespace-nowrap text-sm font-semibold tabular-nums sm:text-base" dir="ltr">{value}</p>
     </div>
   );
 }
