@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, type ReactNode } from 'react';
-import { Clock, Droplets, Moon, Star, Waves, Wind } from 'lucide-react';
+import { Clock, Droplets, Moon, Waves, Wind } from 'lucide-react';
 import { useI18n } from '@/i18n/provider';
 import type { TranslationKey } from '@/i18n/types';
 import { formatTime } from '@/i18n/formatting';
@@ -215,17 +215,8 @@ export function EasyTabs({
               tone={stars >= 3 ? 'good' : stars === 2 ? 'warn' : 'bad'}
               verdict={null}
               sub={
-                <span className="inline-flex items-center gap-1" aria-label={`${stars}/3`}>
-                  {[1, 2, 3].map((n) => (
-                    <Star
-                      key={n}
-                      className={cn(
-                        'size-6',
-                        n <= stars ? 'fill-amber-400 text-amber-400' : 'text-muted-foreground/40'
-                      )}
-                      aria-hidden
-                    />
-                  ))}
+                <span className="text-2xl leading-none" role="img" aria-label={`${stars}/3`}>
+                  {'🐟'.repeat(stars)}
                 </span>
               }
             />
@@ -326,7 +317,7 @@ export function EasyTabs({
               dir="auto"
             >
               {selectedLabel}
-              {inBestWindow ? ' ★' : ''}
+              {inBestWindow ? ' 🐟' : ''}
             </p>
             {offsetH !== 0 ? (
               <button

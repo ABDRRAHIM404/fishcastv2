@@ -72,7 +72,7 @@ export function ForecastTimeline({ periods, selectedTimestamp, onSelectTimestamp
         {active.markers.sunset ? <span>◐ {t('timeline.sunset')}</span> : null}
         {active.markers.tideHigh ? <span>↑ {t('timeline.modelledHigh')}</span> : null}
         {active.markers.tideLow ? <span>↓ {t('timeline.modelledLow')}</span> : null}
-        {active.recommended ? <span className="text-condition-good">★ {t('timeline.recommended')}</span> : null}
+        {active.recommended ? <span className="text-condition-good">🐟 {t('timeline.recommended')}</span> : null}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">

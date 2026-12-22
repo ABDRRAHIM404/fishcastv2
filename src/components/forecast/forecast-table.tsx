@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useMemo, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, Minimize2, Star } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react';
 import { ForecastHelp, type ForecastHelpKey } from '@/components/forecast/forecast-help';
 import { Button } from '@/components/ui/button';
 import { directionArrowFrom } from '@/lib/forecast-ui/labels';
@@ -209,7 +209,7 @@ export function ForecastTable({ periods, selectedTimestamp, onSelectTimestamp }:
                     <span className="mt-0.5 block text-base tabular-nums">{formatTime(locale, period.start)}</span>
                     <span className="mt-1 flex min-h-5 items-center justify-center gap-1 text-xs">
                       {period.markers.currentTime ? <span className="text-primary" title={t('table.currentTime')}>●</span> : null}
-                      {period.recommended ? <Star className="size-3.5 fill-current text-condition-good" aria-label={t('table.recommended')} /> : null}
+                      {period.recommended ? <span role="img" aria-label={t('table.recommended')}>🐟</span> : null}
                       <span title={dataQualityStatus(t, period.dataQuality)} className="rounded bg-muted px-1 text-muted-foreground" dir={direction}>{sourceMarker(t, period)}</span>
                     </span>
                     <Button type="button" size="sm" variant={selectedTimestamp === period.start ? 'controlActive' : 'control'} className="mt-1 min-h-11 px-2 text-xs font-normal" onClick={() => onSelectTimestamp(period.start)} aria-pressed={selectedTimestamp === period.start} aria-label={t('table.selectTime', { time: formatTime(locale, period.start) })}>{t('common.select')}</Button>
