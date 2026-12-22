@@ -62,24 +62,51 @@ function RodScene({ spot }: { spot: Spot | undefined }) {
     const el = sceneRef.current;
     if (!el) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Cache geometry; never read layout inside the scroll handler, and only
+    // run while the hero is on screen. Transform-only writes, no transition
+    // chasing the scroll position.
+    let top = 0;
+    let height = 1;
+    let visible = true;
     let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const rect = el.getBoundingClientRect();
-        const progress = Math.min(
-          1,
-          Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height))
-        );
-        el.style.setProperty('--hook-drop', `${Math.round(progress * 46)}px`);
-        el.style.setProperty('--rod-bend', `${(progress * 4).toFixed(2)}deg`);
-      });
+    let last = -1;
+    const measure = () => {
+      const rect = el.getBoundingClientRect();
+      top = rect.top + window.scrollY;
+      height = rect.height || 1;
     };
-    onScroll();
+    const update = () => {
+      raf = 0;
+      if (!visible) return;
+      const progress = Math.min(
+        1,
+        Math.max(0, (window.scrollY + window.innerHeight - top) / (window.innerHeight + height))
+      );
+      if (Math.abs(progress - last) < 0.004) return;
+      last = progress;
+      el.style.setProperty('--hook-drop', `${Math.round(progress * 46)}px`);
+      el.style.setProperty('--rod-bend', `${(progress * 4).toFixed(2)}deg`);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? false;
+        if (visible) onScroll();
+      },
+      { rootMargin: '80px' }
+    );
+    measure();
+    update();
+    io.observe(el);
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
     };
   }, []);
 
@@ -357,6 +384,11 @@ export function Homepage({
                       sizes="(max-width: 767px) 45vw, 22vw"
                       className={styles.spotImg}
                     />
+                    <span className={styles.speciesShade} aria-hidden />
+                    <span className={styles.speciesName}>
+                      <strong>{s.localName ?? s.commonName}</strong>
+                      <span>{s.commonName}</span>
+                    </span>
                   </span>
                   <span className={styles.speciesBack}>
                     <strong>{s.localName ?? s.commonName}</strong>

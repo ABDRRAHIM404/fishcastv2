@@ -168,7 +168,7 @@ export function AppShell({
       <div className="flex min-h-dvh min-w-0">
         <aside
           className={cn(
-            'sticky top-0 hidden h-dvh shrink-0 flex-col border-border/70 bg-card/55 p-3 backdrop-blur-md [border-inline-end-width:1px] md:flex',
+            'sticky top-0 hidden h-dvh shrink-0 flex-col border-border/70 bg-card/95 p-3 [border-inline-end-width:1px] md:flex',
             collapsed ? 'w-20' : 'w-20 xl:w-60'
           )}
         >
@@ -218,7 +218,7 @@ export function AppShell({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md md:hidden">
+          <header className="sticky top-0 z-40 border-b border-border/70 bg-background/97 md:hidden">
             <div className="flex h-16 items-center justify-between px-4">
               <Link href="/" className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 <span className="flex size-9 items-center justify-center rounded-lg bg-primary/15 text-primary">
@@ -284,7 +284,7 @@ export function AppShell({
         ) : null}
 
         <nav
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-background/97 pb-[env(safe-area-inset-bottom)] md:hidden"
           aria-label={t('nav.mobile')}
         >
           <div className="grid h-16 grid-cols-5 px-1">

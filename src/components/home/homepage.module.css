@@ -22,12 +22,11 @@
   gap: 0.25rem;
   width: fit-content;
   max-width: calc(100vw - 2rem);
-  margin: 0.75rem auto 0;
+  margin: 0.35rem auto 0;
   padding: 0.3rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: hsl(var(--card) / 0.85);
-  backdrop-filter: blur(12px);
+  background: hsl(var(--card) / 0.97);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -61,8 +60,8 @@
 /* Hero */
 .hero {
   display: grid;
-  gap: 2.5rem;
-  padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
+  gap: 2rem;
+  padding: clamp(0.85rem, 2vw, 1.6rem) clamp(1.25rem, 5vw, 4rem) clamp(2rem, 5vw, 3.5rem);
   align-items: center;
 }
 @media (min-width: 1024px) {
@@ -144,12 +143,12 @@
 .spotCard:hover .spotImg { transform: scale(1.06); }
 .spotShade {
   position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(4, 12, 20, 0.82), transparent 55%);
+  background: linear-gradient(to top, rgba(3, 10, 17, 0.92) 0%, rgba(3, 10, 17, 0.55) 38%, transparent 68%);
 }
 .spotName {
   position: absolute; inset-inline: 1.1rem; bottom: 0.95rem;
   display: flex; justify-content: space-between; align-items: center;
-  font-size: 1.35rem; font-weight: 800; color: #fff;
+  font-size: 1.35rem; font-weight: 800; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,0.85), 0 1px 3px rgba(0,0,0,0.9);
 }
 .spotName svg { width: 1.3rem; height: 1.3rem; color: var(--orange); transition: transform 0.2s; }
 .spotCard:hover .spotName svg { transform: translateX(4px); }
@@ -171,11 +170,24 @@
 .speciesBack {
   transform: rotateY(180deg);
   display: flex; flex-direction: column; justify-content: center; gap: 0.3rem;
-  padding: 1.1rem; background: var(--orange-soft);
+  padding: 1.1rem;
+  background: linear-gradient(160deg, hsl(205 42% 13%), hsl(202 47% 7%));
+  color: #fff;
 }
-.speciesBack strong { font-size: 1.25rem; }
-.speciesBack span { color: var(--muted); font-weight: 600; }
-.speciesBack em { color: var(--muted); font-size: 0.85rem; }
+.speciesBack strong { font-size: 1.25rem; text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
+.speciesBack span { color: hsl(200 25% 82%); font-weight: 600; }
+.speciesBack em { color: hsl(200 20% 72%); font-size: 0.85rem; }
+.speciesShade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(3, 10, 17, 0.94) 0%, rgba(3, 10, 17, 0.62) 42%, transparent 72%);
+}
+.speciesName {
+  position: absolute; inset-inline: 0.9rem; bottom: 0.8rem;
+  display: flex; flex-direction: column; gap: 0.1rem; color: #fff;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.95);
+}
+.speciesName strong { font-size: 1.1rem; line-height: 1.2; }
+.speciesName span { font-size: 0.85rem; font-weight: 600; color: hsl(200 30% 90%); }
 
 /* Final + footer */
 .final {
@@ -204,13 +216,13 @@
 .heroRod { width: min(30rem, 100%); justify-self: center; }
 .rodScene { --hook-drop: 0px; --rod-bend: 0deg; }
 .rodSvg { width: 100%; height: auto; display: block; overflow: visible; }
-.rodGroup { transform-origin: 60px 310px; transform: rotate(var(--rod-bend)); transition: transform 0.12s linear; }
+.rodGroup { transform-origin: 60px 310px; transform: rotate(var(--rod-bend)); }
 .rodBlank { fill: none; stroke: hsl(var(--foreground)); stroke-width: 5; stroke-linecap: round; }
 .rodHandle { stroke: hsl(var(--accent)); stroke-width: 11; stroke-linecap: round; }
 .reel { fill: none; stroke: var(--orange); stroke-width: 4; }
 .reelCore { fill: var(--orange); }
 .guide { fill: none; stroke: var(--orange); stroke-width: 2.4; }
-.hookGroup { transform: translateY(var(--hook-drop)); transition: transform 0.12s linear; }
+.hookGroup { transform: translateY(var(--hook-drop)); }
 .line { stroke: hsl(var(--muted-foreground)); stroke-width: 1.6; stroke-dasharray: 4 3; }
 .hook { fill: none; stroke: var(--orange); stroke-width: 3.4; stroke-linecap: round; }
 .bobber { fill: hsl(var(--destructive)); stroke: #fff; stroke-width: 1.6; animation: bob 2.2s ease-in-out infinite; }
@@ -228,8 +240,7 @@
 /* Live window card under rod */
 .liveCard {
   margin-top: -0.5rem; padding: 1.1rem 1.2rem; border-radius: 1.4rem;
-  border: 1px solid var(--line); background: hsl(var(--card) / 0.72);
-  backdrop-filter: blur(10px);
+  border: 1px solid var(--line); background: hsl(var(--card) / 0.94);
 }
 .liveHead { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
 .liveBadge {
@@ -265,7 +276,7 @@
   position: absolute; right: 6%; top: 0; font-size: 2rem; opacity: 0;
   transform: scaleX(-1);
 }
-.jumping { animation: fishJump 1.5s cubic-bezier(0.3, 0.6, 0.4, 1) forwards; }
+.jumping { will-change: transform, opacity; animation: fishJump 1.5s cubic-bezier(0.3, 0.6, 0.4, 1) forwards; }
 @keyframes fishJump {
   0% { opacity: 0; transform: translate(0, 26px) scaleX(-1) rotate(24deg); }
   12% { opacity: 1; }
