@@ -368,15 +368,6 @@ export const en = {
   'spot.difficulty.advanced': 'Advanced',
   'spot.difficulty.expert': 'Expert',
 
-  'ai.optionalTitle': 'Optional AI advice',
-  'ai.optionalDescription': 'Gemini interpretation or deterministic fallback, kept separate from FishCast calculations.',
-  'ai.hide': 'Hide advice',
-  'ai.load': 'Load advice',
-  'ai.title': 'AI recommendation',
-  'ai.unavailable': 'The recommendation is unavailable right now.',
-  'ai.generated': 'AI-generated',
-  'ai.fallback': 'Deterministic fallback',
-  'ai.summaryUnavailable': 'The detailed recommendation is available only in its generated language.',
 
   'forecast.loadingGraphs': 'Loading forecast graphs',
   'forecast.loadingMarine': 'Loading marine conditions…',

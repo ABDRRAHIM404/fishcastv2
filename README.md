@@ -21,7 +21,6 @@ This is a real product, not a demo, portfolio project, or school project.
 * Shadcn UI
 * Supabase
 * Leaflet + OpenStreetMap
-* Gemini API
 
 ---
 
@@ -267,21 +266,9 @@ This should be one of the most impressive parts of the application.
 
 ---
 
-## Gemini Rules
+## Best Window Rules
 
-Gemini never invents data.
-
-Gemini only interprets:
-
-* Tide data
-* Wind data
-* Wave data
-* Weather data
-* Fishing score
-
-Example:
-
-"Conditions are favorable because the tide is rising and winds remain moderate."
+The best window is deterministic: around high tide, moderate swell, light wind. No AI interpretation.
 
 ---
 
@@ -324,7 +311,7 @@ Phase 7
 
 Phase 8
 
-* Gemini integration
+* Best-window explanation
 
 Phase 9
 

@@ -7,9 +7,7 @@ import {
   Fish,
   Gauge,
   LayoutDashboard,
-  Sparkles,
 } from 'lucide-react';
-import { AiRecommendationCard } from '@/components/ai/ai-recommendation-card';
 import { EasyTabsForCoords } from '@/components/forecast/easy-tabs-for-coords';
 import { ForecastExperience } from '@/components/forecast/forecast-experience';
 import { PageTransition } from '@/components/shared/motion';
@@ -71,7 +69,6 @@ export function SpotPageExperience({
   const [section, setSection] = useState(initialSection);
   const [forecastIntent, setForecastIntent] =
     useState<ForecastNavigationIntent>({ token: 0 });
-  const [aiOpen, setAiOpen] = useState(false);
   const [pendingSpot, setPendingSpot] = useState<{
     slug: string;
     displayName: string;
@@ -214,15 +211,6 @@ export function SpotPageExperience({
           onSpotSwitchStart={setPendingSpot}
         />
 
-        <div hidden={section !== 'overview'} className="mt-5">
-          <div className="rounded-xl border border-border/70 bg-card/40 p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div><div className="flex items-center gap-2"><Sparkles className="size-5 text-primary" aria-hidden /><h2 className="font-display text-h3">{t('ai.optionalTitle')}</h2></div><p className="mt-1 text-sm text-muted-foreground">{t('ai.optionalDescription')}</p></div>
-              <Button type="button" variant={aiOpen ? 'controlActive' : 'control'} onClick={() => setAiOpen((value) => !value)} aria-expanded={aiOpen}>{aiOpen ? t('ai.hide') : t('ai.load')}</Button>
-            </div>
-          </div>
-          {aiOpen ? <div className="mt-3"><AiRecommendationCard spotId={spot.id} /></div> : null}
-        </div>
 
         <div hidden={section !== 'species'}>
           <SpeciesSection species={species} flags={speciesFlags} />
