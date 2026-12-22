@@ -181,6 +181,11 @@ describe('best window and daily summary', () => {
       seaLevelM: null,
       temperatureC: 18,
       precipitationMm: 0,
+      windDirectionDeg: 270,
+      wavePeriodS: 8,
+      swellPeriodS: 10,
+      pressureMb: 1015,
+      cloudCoverPct: 20,
     };
   }
   const hours = [

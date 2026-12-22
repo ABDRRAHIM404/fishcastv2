@@ -94,7 +94,8 @@ function normalizeTimes(
 /** Fetches the hourly weather + wind series for a local day. */
 export async function fetchHourlyForecast(
   lat: number,
-  lng: number
+  lng: number,
+  pastDays = 0
 ): Promise<HourlyForecastSeries> {
   const url = buildUrl(OPEN_METEO_FORECAST_URL, {
     latitude: lat,
@@ -104,6 +105,7 @@ export async function fetchHourlyForecast(
     wind_speed_unit: 'kmh',
     timezone: 'Africa/Casablanca',
     forecast_days: 7,
+    ...(pastDays > 0 ? { past_days: pastDays } : {}),
     timeformat: 'unixtime',
   });
   const raw = await reuseHourlyForecastRequest(url, () =>

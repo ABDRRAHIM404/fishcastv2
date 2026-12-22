@@ -52,6 +52,11 @@ export interface CustomHourlyPoint {
   seaLevelM: number | null;
   temperatureC: number | null;
   precipitationMm: number | null;
+  windDirectionDeg: number | null;
+  wavePeriodS: number | null;
+  swellPeriodS: number | null;
+  pressureMb: number | null;
+  cloudCoverPct: number | null;
 }
 
 export type BestWindowProblem =
@@ -126,7 +131,8 @@ export interface CustomConditionsDeps {
 
 const CACHE_TTL_MS = 30 * 60 * 1000;
 const SNAP_RINGS_KM = [2, 5, 10];
-export const HOURLY_POINTS = 7 * 24;
+/** Past 24h (scrubber) + 7 forecast days. */
+export const HOURLY_POINTS = 8 * 24;
 
 async function defaultHasMarineData(coords: Coordinates): Promise<boolean> {
   const raw = await fetchOpenMeteoMarine(coords.latitude, coords.longitude);
@@ -170,6 +176,12 @@ function buildHourly(
       seaLevelM: seaLevelByTime.get(time) ?? null,
       temperatureC: forecast?.temperatureC[i] ?? null,
       precipitationMm: forecast?.precipitationMm[i] ?? null,
+      windDirectionDeg: forecast?.windDirectionDeg[i] ?? null,
+      wavePeriodS: mi !== undefined ? marine?.wavePeriodS[mi] ?? null : null,
+      swellPeriodS:
+        mi !== undefined ? marine?.swellPeriodS[mi] ?? null : null,
+      pressureMb: forecast?.pressureMb[i] ?? null,
+      cloudCoverPct: forecast?.cloudCoverPct[i] ?? null,
     };
   });
 }
@@ -367,7 +379,7 @@ async function defaultLoadConditions(
     await Promise.allSettled([
       fetchOpenMeteoForecast(coords.latitude, coords.longitude),
       fetchOpenMeteoMarine(coords.latitude, coords.longitude),
-      fetchHourlyForecast(coords.latitude, coords.longitude),
+      fetchHourlyForecast(coords.latitude, coords.longitude, 1),
       fetchHourlyMarine(coords.latitude, coords.longitude),
     ]);
 
@@ -402,21 +414,27 @@ async function defaultLoadConditions(
   void moonTransitScore;
   void timeOfDayScore;
 
-  // Marine series includes past_days=1; keep today onward only.
-  const todayKey = productDateKey(generatedAt);
+  // Both series include past_days=1 for the -24h scrubber; keep the
+  // window [now-25h, now+7d). Daily summaries stay today onward.
+  const windowStartMs = generatedAt.getTime() - 25 * 3600_000;
+  const windowEndMs = generatedAt.getTime() + 7 * 24 * 3600_000;
   const hourly = buildHourly(
     hourlyForecast.status === 'fulfilled' ? hourlyForecast.value : null,
     hourlyMarine.status === 'fulfilled' ? hourlyMarine.value : null
-  )
-    .filter((point) => {
+  ).filter((point) => {
+    const ms = new Date(point.time).getTime();
+    return Number.isFinite(ms) && ms >= windowStartMs && ms < windowEndMs;
+  });
+  const todayKey = productDateKey(generatedAt);
+  const daily = summarizeDaily(
+    hourly.filter((point) => {
       try {
         return productDateKey(point.time) >= todayKey;
       } catch {
         return false;
       }
     })
-    .slice(0, HOURLY_POINTS);
-  const daily = summarizeDaily(hourly);
+  );
   const todayHours = hourly.filter((point) => {
     try {
       return productDateKey(point.time) === productDateKey(generatedAt);

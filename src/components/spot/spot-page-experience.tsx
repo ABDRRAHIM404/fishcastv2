@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AiRecommendationCard } from '@/components/ai/ai-recommendation-card';
+import { EasyTabsForCoords } from '@/components/forecast/easy-tabs-for-coords';
 import { ForecastExperience } from '@/components/forecast/forecast-experience';
 import { PageTransition } from '@/components/shared/motion';
 import { SpeciesSection, type SpeciesFlags } from '@/components/species/species-section';
@@ -195,6 +196,11 @@ export function SpotPageExperience({
         aria-label={t(SECTION_ITEMS.find((item) => item.id === section)?.labelKey ?? 'spot.overview')}
         className="min-w-0 scroll-mt-32 md:scroll-mt-20"
       >
+        {section === 'overview' ? (
+          <div className="mb-5">
+            <EasyTabsForCoords latitude={spot.latitude} longitude={spot.longitude} />
+          </div>
+        ) : null}
         <ForecastExperience
           mode={forecastMode}
           spotSlug={spot.slug}

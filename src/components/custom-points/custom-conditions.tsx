@@ -16,6 +16,7 @@ import { MarineCard, MarineMetric } from '@/components/marine/marine-card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useI18n } from '@/i18n/provider';
 import type { CustomBestWindow, CustomConditions } from '@/lib/custom-points/service';
+import { EasyTabs } from '@/components/forecast/easy-tabs';
 import { SavePlace } from '@/components/saved-places/save-place';
 import { PremiumCard } from '@/components/spot/premium-card';
 import { Button } from '@/components/ui/button';
@@ -230,132 +231,216 @@ export function CustomConditionsView({
               })}
             </p>
           ) : null}
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <section
-              className="rounded-xl border border-primary/35 bg-primary/5 p-5"
-              aria-labelledby="custom-window-title"
+          <EasyTabs
+            data={state.data}
+            latitude={latitude}
+            longitude={longitude}
+            whyWindow={<WhyWindowSection bestWindow={state.data.bestWindow} />}
+            raw={{
+              best: (
+                <div className="space-y-4">
+    {daily.length > 0 ? (
+      <PremiumCard className="overflow-hidden p-4 sm:p-5">
+        <div className="flex items-center gap-2">
+          <CalendarDays className="size-5 text-primary" aria-hidden />
+          <h2 className="font-display text-h2">{t('custom.week')}</h2>
+        </div>
+        <div
+          className="mt-5 flex gap-2 overflow-x-auto pb-2 lg:grid lg:grid-cols-7"
+          dir="ltr"
+        >
+          {daily.map((day) => (
+            <Button
+              key={day.date}
+              type="button"
+              variant={activeDate === day.date ? 'controlActive' : 'control'}
+              aria-pressed={activeDate === day.date}
+              onClick={() => setSelectedDate(day.date)}
+              className="h-auto min-w-44 shrink-0 flex-col items-stretch justify-start whitespace-normal p-4 text-start text-sm lg:min-w-0 lg:p-3"
             >
-              <p className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Clock className="size-4 text-primary" aria-hidden />
-                {t('custom.bestWindowToday')}
-              </p>
-              <h2
-                id="custom-window-title"
-                className="mt-1 font-display text-h3 tabular-nums"
-                dir="ltr"
-              >
-                {state.data.bestWindow
-                  ? `${formatTime(locale, state.data.bestWindow.start)}–${formatTime(locale, state.data.bestWindow.end)}`
-                  : t('custom.noWindow')}
-              </h2>
-              {state.data.bestWindow ? (
-                <p className="mt-2 text-sm text-muted-foreground tabular-nums" dir="auto">
-                  {t('custom.wind')}{' '}
-                  <span dir="ltr">
-                    {fmt(state.data.bestWindow.avgWindKmh, ' km/h')}
-                  </span>{' '}
-                  · {t('custom.swell')}{' '}
-                  <span dir="ltr">
-                    {fmt(state.data.bestWindow.avgSwellHeightM, ' m', 1)}
-                  </span>
-                </p>
-              ) : null}
-            </section>
+              <span className="block text-sm font-medium">
+                {formatDayLabel(
+                  locale,
+                  day.date,
+                  state.data.generatedAt,
+                  t('common.today'),
+                  t('common.tomorrow')
+                )}
+              </span>
+              <span className="mt-2 block tabular-nums" dir="ltr">
+                {t('custom.windRange')}{' '}
+                {fmt(day.windMinKmh, '')}–{fmt(day.windMaxKmh, ' km/h')}
+              </span>
+              <span className="block tabular-nums" dir="ltr">
+                {t('custom.swell')} {fmt(day.swellMaxM, ' m', 1)}
+              </span>
+              <span className="block tabular-nums" dir="ltr">
+                {t('custom.temp')} {fmt(day.temperatureMinC, '°')}–
+                {fmt(day.temperatureMaxC, '°C')}
+              </span>
+              <span className="mt-1 block text-sm text-muted-foreground tabular-nums" dir="ltr">
+                {t('custom.bestTime')}{' '}
+                {day.bestWindow
+                  ? `${formatTime(locale, day.bestWindow.start)}–${formatTime(locale, day.bestWindow.end)}`
+                  : '—'}
+              </span>
+            </Button>
+          ))}
+        </div>
 
-            <section
-              className="rounded-xl border border-border bg-muted/10 p-5"
-              aria-labelledby="custom-now-title"
-            >
-              <p className="text-sm text-muted-foreground">
-                {t('overview.currentConditions')}
-              </p>
-              <h2 id="custom-now-title" className="sr-only">
-                {t('overview.currentConditions')}
-              </h2>
-              <dl className="mt-3 grid grid-cols-2 gap-3">
-                <div>
-                  <dt className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Wind className="size-4 text-primary" aria-hidden />
-                    {t('custom.wind')}
-                  </dt>
-                  <dd className="mt-1 text-base font-semibold tabular-nums" dir="ltr">
-                    {state.data.wind.status === 'ok'
-                      ? fmt(state.data.wind.data.speedKmh, ' km/h')
-                      : '—'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Waves className="size-4 text-primary" aria-hidden />
-                    {t('custom.waveHeight')}
-                  </dt>
-                  <dd className="mt-1 text-base font-semibold tabular-nums" dir="ltr">
-                    {state.data.waves.status === 'ok'
-                      ? fmt(state.data.waves.data.waveHeightM, ' m', 1)
-                      : '—'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-muted-foreground">
-                    {t('custom.swellHeight')}
-                  </dt>
-                  <dd className="mt-1 text-base font-semibold tabular-nums" dir="ltr">
-                    {state.data.waves.status === 'ok'
-                      ? fmt(state.data.waves.data.swellHeightM, ' m', 1)
-                      : '—'}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Droplets className="size-4 text-primary" aria-hidden />
-                    {t('custom.tide')}
-                  </dt>
-                  <dd className="mt-1 text-base font-semibold tabular-nums" dir="ltr">
-                    {state.data.tide.status === 'ok'
-                      ? fmt(state.data.tide.data.heightM, ' m', 2)
-                      : '—'}
-                  </dd>
-                  <dd className="text-sm text-muted-foreground">
-                    {state.data.tide.status === 'ok'
-                      ? tideStatus(t, state.data.tide.data.trend)
-                      : '—'}
-                  </dd>
-                </div>
-              </dl>
-            </section>
+        {dayHours.length > 0 ? (
+          <div className="mt-5">
+            <h3 className="font-display text-h3">
+              {t('custom.hourByHour')}
+              {activeDate
+                ? ` · ${formatDayLabel(locale, activeDate, state.data.generatedAt, t('common.today'), t('common.tomorrow'))}`
+                : ''}
+            </h3>
+            <div className="mt-3 overflow-x-auto rounded-lg border border-border/70">
+              <table className="w-full min-w-[560px] text-sm tabular-nums">
+                <thead>
+                  <tr className="border-b border-border/70 text-start text-muted-foreground">
+                    <th className="px-3 py-2 text-start font-medium">{t('custom.time')}</th>
+                    <th className="px-3 py-2 text-start font-medium">{t('custom.wind')}</th>
+                    <th className="px-3 py-2 text-start font-medium">{t('custom.gusts')}</th>
+                    <th className="px-3 py-2 text-start font-medium">{t('custom.waveHeight')}</th>
+                    <th className="px-3 py-2 text-start font-medium">{t('custom.swell')}</th>
+                    <th className="px-3 py-2 text-start font-medium">{t('custom.temp')}</th>
+                    <th className="px-3 py-2 text-start font-medium">{t('custom.rain')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {dayHours.map((point) => (
+                    <tr
+                      key={point.time}
+                      className={cn(
+                        'border-b border-border/40 last:border-0',
+                        state.data.bestWindow &&
+                          point.time >= state.data.bestWindow.start &&
+                          point.time < state.data.bestWindow.end &&
+                          activeDate === daily[0]?.date
+                          ? 'bg-primary/10'
+                          : undefined
+                      )}
+                    >
+                      <td className="px-3 py-2 font-medium" dir="ltr">
+                        {formatTime(locale, point.time)}
+                      </td>
+                      <td className="px-3 py-2" dir="ltr">{fmt(point.windSpeedKmh, ' km/h')}</td>
+                      <td className="px-3 py-2" dir="ltr">{fmt(point.windGustKmh, ' km/h')}</td>
+                      <td className="px-3 py-2" dir="ltr">{fmt(point.waveHeightM, ' m', 1)}</td>
+                      <td className="px-3 py-2" dir="ltr">{fmt(point.swellHeightM, ' m', 1)}</td>
+                      <td className="px-3 py-2" dir="ltr">{fmt(point.temperatureC, '°C')}</td>
+                      <td className="px-3 py-2" dir="ltr">{fmt(point.precipitationMm, ' mm', 1)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-
-          <WhyWindowSection bestWindow={state.data.bestWindow} />
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <MarineCard
-              title={t('custom.wind')}
-              icon={<Wind className="size-4" aria-hidden />}
-              error={state.data.wind.status === 'error' ? 'x' : null}
+        ) : null}
+      </PremiumCard>
+    ) : null}
+    {chartData.length > 0 ? (
+      <section className="surface-glass rounded-2xl border border-border/60 p-4 shadow-premium sm:p-5">
+        <h2 className="font-display text-h3">{t('custom.hourly')}</h2>
+        <div className="mt-4 h-64 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart
+              data={chartData}
+              margin={{ top: 28, right: 16, bottom: 0, left: 0 }}
             >
-              {state.data.wind.status === 'ok' ? (
+              <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
+              <XAxis
+                dataKey="time"
+                minTickGap={40}
+                fontSize={12}
+                padding={{ left: 12, right: 12 }}
+              />
+              <YAxis
+                fontSize={12}
+                width={36}
+                domain={[
+                  0,
+                  (dataMax: number) =>
+                    Math.max(10, Math.ceil(dataMax * 1.2)),
+                ]}
+              />
+              <Tooltip
+                position={{ y: 0 }}
+                allowEscapeViewBox={{ x: false, y: false }}
+                wrapperStyle={{ zIndex: 20, outline: 'none' }}
+                contentStyle={{
+                  background: 'hsl(var(--popover))',
+                  border: '1px solid hsl(var(--border))',
+                  borderRadius: '0.5rem',
+                  color: 'hsl(var(--popover-foreground))',
+                }}
+                labelStyle={{
+                  color: 'hsl(var(--popover-foreground))',
+                  fontWeight: 600,
+                }}
+                itemStyle={{
+                  color: 'hsl(var(--popover-foreground))',
+                }}
+                cursor={{ stroke: 'hsl(var(--border))' }}
+              />
+              <Area
+                type="monotone"
+                dataKey="wind"
+                name={`${t('custom.wind')} (km/h)`}
+                stroke="#f59e0b"
+                strokeWidth={2}
+                fill="#f59e0b"
+                fillOpacity={0.15}
+                connectNulls
+              />
+              <Area
+                type="monotone"
+                dataKey="wave"
+                name={`${t('custom.waves')} (m)`}
+                stroke="#0ea5e9"
+                fill="#0ea5e9"
+                fillOpacity={0.2}
+                connectNulls
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+      </section>
+    ) : null}
+                </div>
+              ),
+              tides: <MarineCard
+              title={t('custom.tide')}
+              icon={<Droplets className="size-4" aria-hidden />}
+              error={state.data.tide.status === 'error' ? 'x' : null}
+            >
+              {state.data.tide.status === 'ok' ? (
                 <>
                   <MarineMetric
-                    label={t('custom.wind')}
-                    value={fmt(state.data.wind.data.speedKmh, ' km/h')}
+                    label={t('custom.tideHeight')}
+                    value={fmt(state.data.tide.data.heightM, ' m', 2)}
                   />
                   <MarineMetric
-                    label={t('conditions.gusts')}
-                    value={fmt(state.data.wind.data.gustKmh, ' km/h')}
+                    label={t('custom.tideTrend')}
+                    value={tideStatus(t, state.data.tide.data.trend)}
                   />
                   <MarineMetric
-                    label={t('conditions.direction')}
-                    value={
-                      state.data.wind.data.directionCompass ??
-                      fmt(state.data.wind.data.directionDeg, '°')
-                    }
+                    label={t('custom.dailyRange')}
+                    value={fmt(state.data.tide.data.dailyRangeM, ' m', 2)}
                   />
+                  {state.data.tide.data.extremes.slice(0, 2).map((extreme) => (
+                    <MarineMetric
+                      key={extreme.time}
+                      label={extreme.state === 'high' ? t('custom.highTide') : t('custom.lowTide')}
+                      value={`${timeLabel(extreme.time)} · ${fmt(extreme.heightM, ' m', 2)}`}
+                    />
+                  ))}
                 </>
               ) : null}
-            </MarineCard>
-
-            <MarineCard
+            </MarineCard>,
+              waves: <MarineCard
               title={t('custom.waves')}
               icon={<Waves className="size-4" aria-hidden />}
               error={state.data.waves.status === 'error' ? 'x' : null}
@@ -387,70 +472,67 @@ export function CustomConditionsView({
                   />
                 </>
               ) : null}
-            </MarineCard>
-
-            <MarineCard
-              title={t('custom.tide')}
-              icon={<Droplets className="size-4" aria-hidden />}
-              error={state.data.tide.status === 'error' ? 'x' : null}
-            >
-              {state.data.tide.status === 'ok' ? (
-                <>
-                  <MarineMetric
-                    label={t('custom.tideHeight')}
-                    value={fmt(state.data.tide.data.heightM, ' m', 2)}
-                  />
-                  <MarineMetric
-                    label={t('custom.tideTrend')}
-                    value={tideStatus(t, state.data.tide.data.trend)}
-                  />
-                  <MarineMetric
-                    label={t('custom.dailyRange')}
-                    value={fmt(state.data.tide.data.dailyRangeM, ' m', 2)}
-                  />
-                  {state.data.tide.data.extremes.slice(0, 2).map((extreme) => (
-                    <MarineMetric
-                      key={extreme.time}
-                      label={extreme.state === 'high' ? t('custom.highTide') : t('custom.lowTide')}
-                      value={`${timeLabel(extreme.time)} · ${fmt(extreme.heightM, ' m', 2)}`}
-                    />
-                  ))}
-                </>
-              ) : null}
-            </MarineCard>
-
-            <MarineCard
-              title={t('custom.weather')}
-              icon={<Cloud className="size-4" aria-hidden />}
-              error={state.data.weather.status === 'error' ? 'x' : null}
-            >
-              {state.data.weather.status === 'ok' ? (
-                <>
-                  <MarineMetric
-                    label={t('conditions.temperature')}
-                    value={fmt(state.data.weather.data.temperatureC, '°C')}
-                  />
-                  <MarineMetric
-                    label={t('custom.feelsLike')}
-                    value={fmt(state.data.weather.data.apparentTemperatureC, '°C')}
-                  />
-                  <MarineMetric
-                    label={t('table.row.cloudCover')}
-                    value={fmt(state.data.weather.data.cloudCoverPct, '%')}
-                  />
-                  <MarineMetric
-                    label={t('custom.precipitation')}
-                    value={fmt(state.data.weather.data.precipitationMm, ' mm', 1)}
-                  />
-                  <MarineMetric
-                    label={t('conditions.pressure')}
-                    value={fmt(state.data.weather.data.pressureMb, ' mb')}
-                  />
-                </>
-              ) : null}
-            </MarineCard>
-
-            <MarineCard
+            </MarineCard>,
+              wind: (
+                <div className="grid gap-4 sm:grid-cols-2">
+        <MarineCard
+          title={t('custom.wind')}
+          icon={<Wind className="size-4" aria-hidden />}
+          error={state.data.wind.status === 'error' ? 'x' : null}
+        >
+          {state.data.wind.status === 'ok' ? (
+            <>
+              <MarineMetric
+                label={t('custom.wind')}
+                value={fmt(state.data.wind.data.speedKmh, ' km/h')}
+              />
+              <MarineMetric
+                label={t('conditions.gusts')}
+                value={fmt(state.data.wind.data.gustKmh, ' km/h')}
+              />
+              <MarineMetric
+                label={t('conditions.direction')}
+                value={
+                  state.data.wind.data.directionCompass ??
+                  fmt(state.data.wind.data.directionDeg, '°')
+                }
+              />
+            </>
+          ) : null}
+        </MarineCard>
+        <MarineCard
+          title={t('custom.weather')}
+          icon={<Cloud className="size-4" aria-hidden />}
+          error={state.data.weather.status === 'error' ? 'x' : null}
+        >
+          {state.data.weather.status === 'ok' ? (
+            <>
+              <MarineMetric
+                label={t('conditions.temperature')}
+                value={fmt(state.data.weather.data.temperatureC, '°C')}
+              />
+              <MarineMetric
+                label={t('custom.feelsLike')}
+                value={fmt(state.data.weather.data.apparentTemperatureC, '°C')}
+              />
+              <MarineMetric
+                label={t('table.row.cloudCover')}
+                value={fmt(state.data.weather.data.cloudCoverPct, '%')}
+              />
+              <MarineMetric
+                label={t('custom.precipitation')}
+                value={fmt(state.data.weather.data.precipitationMm, ' mm', 1)}
+              />
+              <MarineMetric
+                label={t('conditions.pressure')}
+                value={fmt(state.data.weather.data.pressureMb, ' mb')}
+              />
+            </>
+          ) : null}
+        </MarineCard>
+                </div>
+              ),
+              moon: <MarineCard
               title={t('custom.daylight')}
               icon={<Sun className="size-4" aria-hidden />}
               error={state.data.astronomy.status === 'error' ? 'x' : null}
@@ -467,180 +549,9 @@ export function CustomConditionsView({
                   />
                 </>
               ) : null}
-            </MarineCard>
-          </div>
-
-          {daily.length > 0 ? (
-            <PremiumCard className="overflow-hidden p-4 sm:p-5">
-              <div className="flex items-center gap-2">
-                <CalendarDays className="size-5 text-primary" aria-hidden />
-                <h2 className="font-display text-h2">{t('custom.week')}</h2>
-              </div>
-              <div
-                className="mt-5 flex gap-2 overflow-x-auto pb-2 lg:grid lg:grid-cols-7"
-                dir="ltr"
-              >
-                {daily.map((day) => (
-                  <Button
-                    key={day.date}
-                    type="button"
-                    variant={activeDate === day.date ? 'controlActive' : 'control'}
-                    aria-pressed={activeDate === day.date}
-                    onClick={() => setSelectedDate(day.date)}
-                    className="h-auto min-w-44 shrink-0 flex-col items-stretch justify-start whitespace-normal p-4 text-start text-sm lg:min-w-0 lg:p-3"
-                  >
-                    <span className="block text-sm font-medium">
-                      {formatDayLabel(
-                        locale,
-                        day.date,
-                        state.data.generatedAt,
-                        t('common.today'),
-                        t('common.tomorrow')
-                      )}
-                    </span>
-                    <span className="mt-2 block tabular-nums" dir="ltr">
-                      {t('custom.windRange')}{' '}
-                      {fmt(day.windMinKmh, '')}–{fmt(day.windMaxKmh, ' km/h')}
-                    </span>
-                    <span className="block tabular-nums" dir="ltr">
-                      {t('custom.swell')} {fmt(day.swellMaxM, ' m', 1)}
-                    </span>
-                    <span className="block tabular-nums" dir="ltr">
-                      {t('custom.temp')} {fmt(day.temperatureMinC, '°')}–
-                      {fmt(day.temperatureMaxC, '°C')}
-                    </span>
-                    <span className="mt-1 block text-sm text-muted-foreground tabular-nums" dir="ltr">
-                      {t('custom.bestTime')}{' '}
-                      {day.bestWindow
-                        ? `${formatTime(locale, day.bestWindow.start)}–${formatTime(locale, day.bestWindow.end)}`
-                        : '—'}
-                    </span>
-                  </Button>
-                ))}
-              </div>
-
-              {dayHours.length > 0 ? (
-                <div className="mt-5">
-                  <h3 className="font-display text-h3">
-                    {t('custom.hourByHour')}
-                    {activeDate
-                      ? ` · ${formatDayLabel(locale, activeDate, state.data.generatedAt, t('common.today'), t('common.tomorrow'))}`
-                      : ''}
-                  </h3>
-                  <div className="mt-3 overflow-x-auto rounded-lg border border-border/70">
-                    <table className="w-full min-w-[560px] text-sm tabular-nums">
-                      <thead>
-                        <tr className="border-b border-border/70 text-start text-muted-foreground">
-                          <th className="px-3 py-2 text-start font-medium">{t('custom.time')}</th>
-                          <th className="px-3 py-2 text-start font-medium">{t('custom.wind')}</th>
-                          <th className="px-3 py-2 text-start font-medium">{t('custom.gusts')}</th>
-                          <th className="px-3 py-2 text-start font-medium">{t('custom.waveHeight')}</th>
-                          <th className="px-3 py-2 text-start font-medium">{t('custom.swell')}</th>
-                          <th className="px-3 py-2 text-start font-medium">{t('custom.temp')}</th>
-                          <th className="px-3 py-2 text-start font-medium">{t('custom.rain')}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {dayHours.map((point) => (
-                          <tr
-                            key={point.time}
-                            className={cn(
-                              'border-b border-border/40 last:border-0',
-                              state.data.bestWindow &&
-                                point.time >= state.data.bestWindow.start &&
-                                point.time < state.data.bestWindow.end &&
-                                activeDate === daily[0]?.date
-                                ? 'bg-primary/10'
-                                : undefined
-                            )}
-                          >
-                            <td className="px-3 py-2 font-medium" dir="ltr">
-                              {formatTime(locale, point.time)}
-                            </td>
-                            <td className="px-3 py-2" dir="ltr">{fmt(point.windSpeedKmh, ' km/h')}</td>
-                            <td className="px-3 py-2" dir="ltr">{fmt(point.windGustKmh, ' km/h')}</td>
-                            <td className="px-3 py-2" dir="ltr">{fmt(point.waveHeightM, ' m', 1)}</td>
-                            <td className="px-3 py-2" dir="ltr">{fmt(point.swellHeightM, ' m', 1)}</td>
-                            <td className="px-3 py-2" dir="ltr">{fmt(point.temperatureC, '°C')}</td>
-                            <td className="px-3 py-2" dir="ltr">{fmt(point.precipitationMm, ' mm', 1)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              ) : null}
-            </PremiumCard>
-          ) : null}
-
-          {chartData.length > 0 ? (
-            <section className="surface-glass rounded-2xl border border-border/60 p-4 shadow-premium sm:p-5">
-              <h2 className="font-display text-h3">{t('custom.hourly')}</h2>
-              <div className="mt-4 h-64 w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart
-                    data={chartData}
-                    margin={{ top: 28, right: 16, bottom: 0, left: 0 }}
-                  >
-                    <CartesianGrid strokeDasharray="3 3" opacity={0.3} />
-                    <XAxis
-                      dataKey="time"
-                      minTickGap={40}
-                      fontSize={12}
-                      padding={{ left: 12, right: 12 }}
-                    />
-                    <YAxis
-                      fontSize={12}
-                      width={36}
-                      domain={[
-                        0,
-                        (dataMax: number) =>
-                          Math.max(10, Math.ceil(dataMax * 1.2)),
-                      ]}
-                    />
-                    <Tooltip
-                      position={{ y: 0 }}
-                      allowEscapeViewBox={{ x: false, y: false }}
-                      wrapperStyle={{ zIndex: 20, outline: 'none' }}
-                      contentStyle={{
-                        background: 'hsl(var(--popover))',
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: '0.5rem',
-                        color: 'hsl(var(--popover-foreground))',
-                      }}
-                      labelStyle={{
-                        color: 'hsl(var(--popover-foreground))',
-                        fontWeight: 600,
-                      }}
-                      itemStyle={{
-                        color: 'hsl(var(--popover-foreground))',
-                      }}
-                      cursor={{ stroke: 'hsl(var(--border))' }}
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="wind"
-                      name={`${t('custom.wind')} (km/h)`}
-                      stroke="#f59e0b"
-                      strokeWidth={2}
-                      fill="#f59e0b"
-                      fillOpacity={0.15}
-                      connectNulls
-                    />
-                    <Area
-                      type="monotone"
-                      dataKey="wave"
-                      name={`${t('custom.waves')} (m)`}
-                      stroke="#0ea5e9"
-                      fill="#0ea5e9"
-                      fillOpacity={0.2}
-                      connectNulls
-                    />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-            </section>
-          ) : null}
+            </MarineCard>,
+            }}
+          />
         </>
       )}
     </div>
