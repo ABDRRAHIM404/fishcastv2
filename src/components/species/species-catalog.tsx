@@ -2,9 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { SpeciesCatalogCard } from '@/components/species/species-catalog-card';
-import { staggerContainer } from '@/components/shared/motion';
 import { cn } from '@/lib/utils';
 import type { Species } from '@/types/species';
 import { useI18n } from '@/i18n/provider';
@@ -49,16 +47,11 @@ export function SpeciesCatalog({ species }: { species: Species[] }) {
       {filtered.length === 0 ? (
         <p className="text-muted-foreground">{t('species.noSearchResults')}</p>
       ) : (
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="show"
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((s) => (
             <SpeciesCatalogCard key={s.id} species={s} />
           ))}
-        </motion.div>
+        </div>
       )}
     </div>
   );

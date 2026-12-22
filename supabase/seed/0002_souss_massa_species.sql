@@ -77,11 +77,11 @@ values
 
   -- 05 · ابلاغ / نبيرة / لولو / nbira-lolo-ablar
   ('33333333-0000-0000-0000-000000000005',
-   'Striped Sea Bream',
+   'Spotted Sea Bass',
    'ابلاغ_نبيرة_لولو-nbira-lolo-ablar',
-   'Lithognathus mormyrus',
+   'Dicentrarchus punctatus',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEisCOrjgvPR_3gbpcGNXEsHvrmFY8hcIJ_EDmcSXfSgMAN7ksBZrjY0kOet3PBe4i0iOWxY9PwDRmJZXLMt-ILEiwaEOrYNwRA4qMnzSY2mwyYbC-4U7tLctPiEdO-p98Z4wBqQtfaHVGP8/s320/20190616_033355.png',
-   'A slender silver bream with distinctive dark vertical stripes, called ابلاغ or نبيرة locally. Common on sandy and mixed beaches where it roots through sand for worms and crustaceans. A reliable target species in the Souss-Massa surf, especially on a rising tide.',
+   'The spotted sea bass, called ابلاغ, نبيرة or لولو locally, is a silver bass covered in small dark spots with a dark blotch on the gill cover. A strong surf predator of sandy beaches and estuary edges, most active at dawn and dusk on a rising tide.',
    '{"tide_state":"rising","wind_max_kmh":25,"wave_max_m":1.2}'::jsonb),
 
   -- 06 · الدرعي / بوشوك / القاروس / الدئب / bochouk-dar3i-9arous
@@ -104,11 +104,11 @@ values
 
   -- 08 · الفرخ / الصنور / اصيغاغ / sanour
   ('33333333-0000-0000-0000-000000000008',
-   'Comber',
+   'European Conger',
    'الفرخ-الصنور- اصيغاغ - sanour',
-   'Serranus cabrilla',
+   'Conger conger',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHEt8kK5nIeG07DAsBg_ts3WDOV0VxT5BC0cfszcVyeuiPdjJvXfPFsnE-0twQ5oVpn4R26k54ARA_9pbmMdNOJ6T57P_G3lY_EnzbIAVPadXsc-cl753ZeihTY4Mwnv98dfnoT646XTHu/s320/20190616_033525.png',
-   'A small but feisty rock-dwelling grouper relative, called الصنور or الفرخ locally. Extremely common on rocky ground along the entire Moroccan coast, it bites boldly and is often the first fish beginners catch. Year-round presence on all rocky and mixed spots.',
+   'The European conger, called الصنور or الفرخ locally, is a thick eel-like nocturnal predator that hides in rock crevices and harbour walls by day and hunts after dark. Powerful and prized, it needs strong tackle and a wire trace to avoid bite-offs.',
    '{"wind_max_kmh":30,"wave_max_m":2.0}'::jsonb),
 
   -- 09 · كلب البحر (dogfish / small shark)
@@ -122,11 +122,11 @@ values
 
   -- 10 · ميرنا / mirna
   ('33333333-0000-0000-0000-000000000010',
-   'Wrasse',
+   'European Hake',
    'سمكة - ميرنا - mirna',
-   'Labrus mixtus',
+   'Merluccius merluccius',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgnFbABeBJ6HASUe7lAtyGZiEpjGOpU4pq7bJiI_ZH9gAoWBh9GQWM7A65WExcjyKqWNFmXQ0x5sigqJabEaCFV3xuuSc2jzpys3IF9WrT74rL2ODfmfST7MX51ko5KRRPfJi0GAJXhZQbv/s320/20190616_034140.png',
-   'A colourful wrasse of rocky ground and kelp edges, known locally as ميرنا. Males display striking blue and orange patterning. Common on all rocky Souss-Massa spots year-round, feeding on invertebrates among rocks and weed.',
+   'The European hake, called ميرنا locally, is an elongated silvery fish with a large head and sharp teeth. It lives over deeper sandy and muddy ground and moves closer inshore at night to hunt small fish. A prized table fish along the Moroccan Atlantic coast.',
    '{"wind_max_kmh":20,"wave_max_m":1.0}'::jsonb),
 
   -- 11 · العقرب / scorpion
@@ -230,11 +230,11 @@ values
 
   -- 22 · اولاح / awla7
   ('33333333-0000-0000-0000-000000000022',
-   'Smooth Hound',
+   'Leerfish',
    'اولاح - awla7',
-   'Mustelus mustelus',
+   'Lichia amia',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgvUzOqjoudkkG9Kl_urvuFepSUfEM7SvhLFPKaBmK6Lls7Ifia19FoYNgIK47HpD3r86KW4NRvk2GWrlnP3HOYj4jdWh8cggdrlhUDxFnSdF48H_99KBPX4gsF6Spq0Ijq-DR3W1r6UEGO/s320/20190616_033439.png',
-   'The smooth hound shark, called اولاح, is a slender, elegant shark of sandy and mixed beaches. It feeds primarily on crustaceans and is a popular sport fish, putting up a strong fight on light tackle. Common in the Souss-Massa surf zone, especially on summer nights with a calm sea.',
+   'The leerfish, called اولاح locally, is a deep-bodied silver predator with a steep blunt head and a strongly forked tail. It hunts mullet and other baitfish in the surf and around rocky points, especially in the warmer months, and fights hard on light tackle.',
    '{"tide_state":"rising","wind_max_kmh":25,"wave_max_m":1.5,"time_of_day":["night","dusk"]}'::jsonb),
 
   -- 23 · المعزة / Goat (goatfish)
@@ -414,8 +414,8 @@ from (values
   ('sidi-rbat', '33333333-0000-0000-0000-000000000006', '{1,2,3,10,11,12}'::smallint[],  'common',     'Sea bass hunt the sandbars in cooler months.'),
   ('sidi-rbat', '33333333-0000-0000-0000-000000000040', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Mullet year-round in the surf and near the estuary.'),
   ('sidi-rbat', '33333333-0000-0000-0000-000000000014', '{3,4,5,9,10}'::smallint[],      'occasional', 'Sole on calm evenings over the sand.'),
-  ('sidi-rbat', '33333333-0000-0000-0000-000000000005', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Striped bream (ابلاغ) reliably present in the surf year-round.'),
-  ('sidi-rbat', '33333333-0000-0000-0000-000000000022', '{5,6,7,8,9}'::smallint[],       'occasional', 'Smooth hound active on summer nights.'),
+  ('sidi-rbat', '33333333-0000-0000-0000-000000000005', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Spotted sea bass (ابلاغ) reliably present in the surf year-round.'),
+  ('sidi-rbat', '33333333-0000-0000-0000-000000000022', '{5,6,7,8,9}'::smallint[],       'occasional', 'Leerfish (اولاح) active in summer.'),
   ('sidi-rbat', '33333333-0000-0000-0000-000000000013', '{4,5,6,7,8,9}'::smallint[],     'occasional', 'Stingray buried in the sand on calm days.'),
   ('sidi-rbat', '33333333-0000-0000-0000-000000000036', '{10,11,12,1,2,3}'::smallint[],  'common',     'Sardine schools close inshore in winter.'),
 
@@ -438,14 +438,14 @@ from (values
   ('douira', '33333333-0000-0000-0000-000000000033', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Marbled bream (الرمولي) a staple of the sandy sections.'),
   ('douira', '33333333-0000-0000-0000-000000000023', '{3,4,5,6,7,8,9,10}'::smallint[],  'common',     'Red mullet (المعزة) working the sandy bottom.'),
   ('douira', '33333333-0000-0000-0000-000000000009', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'occasional', 'Small-spotted catshark on bottom rigs after dark.'),
-  ('douira', '33333333-0000-0000-0000-000000000008', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',   'Comber (الصنور) on the rocky patches.'),
+  ('douira', '33333333-0000-0000-0000-000000000008', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',   'Conger (الصنور) in the rocky patches after dark.'),
 
   -- ── Amkerss (open sandy beach) ─────────────────────────────────────────────
   ('massa', '33333333-0000-0000-0000-000000000001', '{4,5,6,7,8,9}'::smallint[],        'common',     'Corbina in the surf on rising tides along the open sand.'),
   ('massa', '33333333-0000-0000-0000-000000000040', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Mullet year-round in the surf.'),
   ('massa', '33333333-0000-0000-0000-000000000006', '{1,2,3,10,11,12}'::smallint[],     'common',     'Sea bass hunting the sandbars in cooler months.'),
   ('massa', '33333333-0000-0000-0000-000000000014', '{3,4,5,9,10}'::smallint[],         'occasional', 'Sole on the clean sand after dark.'),
-  ('massa', '33333333-0000-0000-0000-000000000022', '{5,6,7,8,9}'::smallint[],          'occasional', 'Smooth hound in the surf on summer nights.'),
+  ('massa', '33333333-0000-0000-0000-000000000022', '{5,6,7,8,9}'::smallint[],          'occasional', 'Leerfish (اولاح) in the surf in summer.'),
   ('massa', '33333333-0000-0000-0000-000000000013', '{4,5,6,7,8,9}'::smallint[],        'occasional', 'Stingray buried in the sandy bottom on calm days.'),
 
   -- ── Sidi Boulfdail (exposed beach) ─────────────────────────────────────────
@@ -453,7 +453,7 @@ from (values
   ('sidi-boulfdail', '33333333-0000-0000-0000-000000000004', '{11,12,1,2,3}'::smallint[],    'occasional', 'Winter chub mackerel shoals.'),
   ('sidi-boulfdail', '33333333-0000-0000-0000-000000000040', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Mullet in the surf year-round.'),
   ('sidi-boulfdail', '33333333-0000-0000-0000-000000000033', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Marbled bream a reliable surf species.'),
-  ('sidi-boulfdail', '33333333-0000-0000-0000-000000000005', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Striped bream (ابلاغ) in the clean surf.'),
+  ('sidi-boulfdail', '33333333-0000-0000-0000-000000000005', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Spotted sea bass (ابلاغ) in the clean surf.'),
   ('sidi-boulfdail', '33333333-0000-0000-0000-000000000036', '{10,11,12,1,2,3}'::smallint[],  'common',    'Sardine close inshore in winter.'),
   ('sidi-boulfdail', '33333333-0000-0000-0000-000000000001', '{4,5,6,7,8,9}'::smallint[],     'occasional', 'Corbina in the summer surf.'),
 

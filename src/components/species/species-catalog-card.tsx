@@ -1,9 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { Fish } from 'lucide-react';
-import { fadeInUp } from '@/components/shared/motion';
 import {
   type Species,
 } from '@/types/species';
@@ -19,11 +17,7 @@ export function SpeciesCatalogCard({ species }: { species: Species }) {
   const conditions = preferredConditionsSummary(t, locale, species.preferredConditions);
 
   return (
-    <motion.article
-      variants={fadeInUp}
-      whileHover={{ y: -4 }}
-      className="surface-glass group overflow-hidden rounded-lg shadow-premium transition-shadow hover:shadow-glow"
-    >
+    <article className="group overflow-hidden rounded-lg border border-border/60 bg-card [contain-intrinsic-size:auto_430px] [content-visibility:auto]">
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary/50">
         {species.imageUrl ? (
           <Image
@@ -31,7 +25,8 @@ export function SpeciesCatalogCard({ species }: { species: Species }) {
             alt={species.commonName}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+            className="object-cover"
           />
         ) : (
           <div className="flex size-full items-center justify-center text-muted-foreground">
@@ -65,6 +60,6 @@ export function SpeciesCatalogCard({ species }: { species: Species }) {
           </p>
         ) : null}
       </div>
-    </motion.article>
+    </article>
   );
 }

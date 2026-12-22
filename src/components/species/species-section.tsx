@@ -1,10 +1,8 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Fish } from 'lucide-react';
 import { PremiumCard } from '@/components/spot/premium-card';
 import { SpeciesCard } from '@/components/species/species-card';
-import { staggerContainer } from '@/components/shared/motion';
 import type { SpotSpecies } from '@/types/species';
 import { useI18n } from '@/i18n/provider';
 
@@ -48,12 +46,7 @@ export function SpeciesSection({
           </p>
         </div>
       ) : (
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="show"
-          className="mt-4 grid gap-3 sm:grid-cols-2"
-        >
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {species.map((s) => {
             const f = flags[s.id];
             return (
@@ -67,7 +60,7 @@ export function SpeciesSection({
               />
             );
           })}
-        </motion.div>
+        </div>
       )}
     </PremiumCard>
   );

@@ -2,10 +2,8 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Fish } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { fadeInUp } from '@/components/shared/motion';
 import {
   PREVALENCE_BADGE_VARIANT,
   type SpotSpecies,
@@ -36,10 +34,7 @@ export function SpeciesCard({
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <motion.article
-      variants={fadeInUp}
-      className="surface-glass group flex gap-4 overflow-hidden rounded-lg border border-border/60 p-3"
-    >
+    <article className="group flex gap-4 overflow-hidden rounded-lg border border-border/60 bg-card p-3">
       <div className="relative size-20 shrink-0 overflow-hidden rounded-md bg-secondary/50">
         {species.imageUrl && !imageFailed ? (
           <Image
@@ -47,7 +42,8 @@ export function SpeciesCard({
             alt={species.commonName}
             fill
             sizes="80px"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+            className="object-cover"
             onError={() => setImageFailed(true)}
           />
         ) : (
@@ -99,6 +95,6 @@ export function SpeciesCard({
           </div>
         ) : null}
       </div>
-    </motion.article>
+    </article>
   );
 }
