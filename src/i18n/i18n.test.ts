@@ -186,9 +186,7 @@ describe('localized source audit', () => {
     const files = [
       'src/components/shared/app-shell.tsx',
       'src/components/shared/language-selector.tsx',
-      'src/components/home/homepage-experience.tsx',
-      'src/components/home/homepage-standard-content.tsx',
-      'src/components/home/sequence/homepage-cinematic-story.tsx',
+      'src/components/home/homepage.tsx',
       'src/components/forecast/forecast-experience.tsx',
       'src/components/forecast/forecast-overview.tsx',
       'src/components/forecast/forecast-conditions.tsx',

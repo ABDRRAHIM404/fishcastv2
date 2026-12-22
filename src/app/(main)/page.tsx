@@ -1,20 +1,18 @@
 import { unstable_rethrow } from 'next/navigation';
-import { HomepageExperience } from '@/components/home/homepage-experience';
+import { Homepage } from '@/components/home/homepage';
 import { getActiveSpots } from '@/lib/spots/queries';
+import { getSpeciesCatalog } from '@/lib/species/queries';
 import type { Spot } from '@/types/spot';
+import type { Species } from '@/types/species';
 
 export default async function HomePage() {
   let spots: Spot[] = [];
-
+  let species: Species[] = [];
   try {
-    spots = await getActiveSpots();
+    [spots, species] = await Promise.all([getActiveSpots(), getSpeciesCatalog()]);
   } catch (error) {
-    // Never swallow Next's internal dynamic-rendering signals.
     unstable_rethrow(error);
-    // The story and product explanation remain useful if public spot data is
-    // temporarily unavailable. Provider details stay in server logs only.
-    console.error('Homepage spots unavailable', error);
+    console.error('Homepage data unavailable', error);
   }
-
-  return <HomepageExperience spots={spots} />;
+  return <Homepage spots={spots} species={species} />;
 }
