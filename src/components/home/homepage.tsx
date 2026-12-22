@@ -234,7 +234,16 @@ export function Homepage({
 }) {
   const { locale, t } = useI18n();
   const heroSpot = spots[0];
-  const speciesPhotos = species.filter((s) => s.imageUrl).slice(0, 4);
+  // Owner-picked homepage species, in this order (DB rows/photos).
+  const featuredNames = [
+    'European Sea Bass',
+    'Saddled Bream',
+    'Scorpionfish',
+    'Common Cuttlefish',
+  ];
+  const speciesPhotos = featuredNames
+    .map((name) => species.find((s) => s.commonName === name && s.imageUrl))
+    .filter((s): s is Species => Boolean(s));
 
   return (
     <div className={styles.home}>
