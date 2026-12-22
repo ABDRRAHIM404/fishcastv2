@@ -365,12 +365,12 @@ values
 
   -- 37 · بوقة / bo9a
   ('33333333-0000-0000-0000-000000000037',
-   'European Conger',
+   'Bogue',
    'بوقة-bo9a',
-   'Conger conger',
+   'Boops boops',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgouRbEYuGCg9dQxrncwHy6pPDmMsYJ7ammELQ1Yb0Zl5cH03F3bD3HBE_a8OZNRmDa7xQKyQr4WWD4AGuqRfQB5nNXNvvqflHyrs3EZECxk32CPF08akoSS8ir2LpkDFM0RgrOTYLNt3WS/s320/20190616_035126.png',
-   'The conger eel, known locally as بوقة, is a powerful and muscular nocturnal predator of rocky ground and harbour walls. Can grow to impressive sizes and is highly prized as a food fish. Most active after dark, it requires strong tackle and a wire or heavy mono trace to avoid bite-offs.',
-   '{"wave_max_m":2.0,"time_of_day":["night","dusk"]}'::jsonb),
+   'The bogue, called بوقة locally, is a reddish-golden bream with a large eye, golden lines along its sides and a black spot at the base of the pectoral fin. It swims in schools over rocky and weedy ground close to shore and is caught on small baits and floats, often in numbers.',
+   '{"wind_max_kmh":25,"wave_max_m":1.5,"time_of_day":["morning","afternoon","dusk"]}'::jsonb),
 
   -- 38 · الحداد / el 7adad
   ('33333333-0000-0000-0000-000000000038',
@@ -421,7 +421,7 @@ from (values
 
   -- ── Tifnit (rocks) ─────────────────────────────────────────────────────────
   ('tifnit', '33333333-0000-0000-0000-000000000028', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'Octopus among the rocks year-round.'),
-  ('tifnit', '33333333-0000-0000-0000-000000000037', '{5,6,7,8,9}'::smallint[],          'occasional', 'Conger (بوقة) after dark off the rocks.'),
+  ('tifnit', '33333333-0000-0000-0000-000000000037', '{5,6,7,8,9}'::smallint[],          'occasional', 'Bogue (بوقة) schools over the rocky ground.'),
   ('tifnit', '33333333-0000-0000-0000-000000000006', '{1,2,3,10,11,12}'::smallint[],     'occasional', 'Bass around the rocky edges in winter.'),
   ('tifnit', '33333333-0000-0000-0000-000000000002', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'Scorpionfish (رascasse) hiding in rock crevices year-round.'),
   ('tifnit', '33333333-0000-0000-0000-000000000020', '{5,6,7,8,9}'::smallint[],          'rare',       'Dusky grouper on the deeper rocky sections in summer.'),
