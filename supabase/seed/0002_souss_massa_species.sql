@@ -41,11 +41,11 @@ values
 
   -- 01 · القرب / corbina / korb
   ('33333333-0000-0000-0000-000000000001',
-   'Corbina',
+   'Meagre',
    'القرب - كوربينة ـ corbina ـ korb',
    'Argyrosomus regius',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi8N6McvCuqDilthj7xfPZkONIHI66wsdLKsf5WqLB1C0mCwTYhPkVhaoedVoGvlLRxUf0Fo0tVjZA6rRZdKo9iXsZqrqqt9NmZE5I1RfUDChIthmSTVW3a5ruk2tJO9ghHHzicJGJ7FtrL/s320/20190616_033310.png',
-   'A prized large predator of Moroccan surf beaches and river mouths, locally called القرب or corbina. Hunts in the white water at dawn and dusk, often following mullet schools. One of the most sought-after target species along the Souss-Massa coast.',
+   'The meagre, called القرب or corbina locally, is a prized large predator of Moroccan surf beaches and river mouths. It hunts in the white water at dawn and dusk, often following mullet schools, and is one of the most sought-after target species along the Souss-Massa coast.',
    '{"tide_state":"rising","wind_max_kmh":25,"wave_max_m":1.5,"time_of_day":["dawn","dusk"]}'::jsonb),
 
   -- 02 · الراسكاس / rascasse
@@ -59,11 +59,11 @@ values
 
   -- 03 · فوشامة / fouchama
   ('33333333-0000-0000-0000-000000000003',
-   'Forkbeard',
+   'Blue-spotted Seabream',
    'فوشامة - fouchama',
-   'Phycis phycis',
+   'Pagrus caeruleostictus',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiuxXOBqGL6K4dltUH6AMYdfYrqhekT9eJ3hg4_4Ks38L8zCr-boUxhxe0XnUQVFoAIZmORgDgj9wSIUQrPAwyq8t1XHKRb0X8Ya219qPHLmbOtlKUyTGWchuqUCn-xyvP7Wmb55vsvW3By/s320/20190616_033148.png',
-   'A bottom-dwelling fish of rocky and mixed substrate, known locally as فوشامة. Identified by its distinctive forked ventral filaments. Favours moderate depths and is most active at night, feeding on small fish and crustaceans along the Moroccan Atlantic shelf.',
+   'The blue-spotted seabream, called فوشامة or شامة locally, is a pink-red seabream with blue spots on its upper sides and a dark mark near the tail. It lives over sandy and rocky ground and is a prized table fish caught on bottom rigs with sardine and squid baits.',
    '{"wind_max_kmh":20,"wave_max_m":1.2,"time_of_day":["night","dusk"]}'::jsonb),
 
   -- 04 · كبايلة / الاسقمري / makril-kabaila
@@ -95,11 +95,11 @@ values
 
   -- 07 · الباغباغ / barbar
   ('33333333-0000-0000-0000-000000000007',
-   'Barracuda',
+   'Lusitanian Toadfish',
    'الباغباغ - barbar',
-   'Sphyraena sphyraena',
+   'Halobatrachus didactylus',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEDeqMvJJqNw8QfmNQC74_dq2uNv1SVIj0dLDa3-YD1CxnVT7ekQ8GTBALD0BX7R2THQPh3yE6pby6jOaOYpcObEjSQGETiJ4fTarN8fNjSmSYjQmw42FsBQHsqMQYCwjyuLdaylXLyv6t/s320/20190616_033604.png',
-   'A fast, torpedo-shaped predator locally called الباغباغ or barbar. European barracuda visit Moroccan coastal waters in summer and autumn, often hunting in loose schools near the surface. Caught on lures and live bait from rocks and piers.',
+   'The Lusitanian toadfish, called الباغباغ locally, is a mottled brown bottom fish with a huge flattened head and wide mouth. It hides among rocks and sand and ambushes small prey; handle with care because of its strong jaws and spines.',
    '{"wind_max_kmh":25,"wave_max_m":1.5,"time_of_day":["dawn","morning","dusk"]}'::jsonb),
 
   -- 08 · الفرخ / الصنور / اصيغاغ / sanour
@@ -131,20 +131,20 @@ values
 
   -- 11 · العقرب / scorpion
   ('33333333-0000-0000-0000-000000000011',
-   'Small Scorpionfish',
+   'Greater Weever',
    'scorpion - العقرب',
-   'Scorpaena notata',
+   'Trachinus draco',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjSsRRyxPAOO8UxNi9R-Se98uqAhoinp7Td_2w13yFPIG1LCIhx2UA8Ycp6v2OGT9_yjOkXwDt55lj32BLLMGWyFxsZlEnLglA2xYmKvuK7VppXaqUbs3TSbnzl2nA_C6wd8cUrxbTwE_Yh/s320/20190616_034522.png',
-   'The small spotted scorpionfish, called العقرب (scorpion), is a reef and rock dweller whose venomous spines demand careful handling. Smaller than the rascasse but equally cryptic, it ambushes small prey in crevices. A frequent bycatch on rocky Moroccan spots.',
+   'The greater weever, called العقرب or البلام locally, is a long spotted fish that buries itself in sand with only its eyes and venomous first dorsal fin showing. Its dorsal and gill-cover spines sting painfully — never handle it with bare hands.',
    '{"wind_max_kmh":18,"wave_max_m":0.8,"time_of_day":["dawn","dusk","night"]}'::jsonb),
 
   -- 12 · النفاخة / الارنب / puffer fish
   ('33333333-0000-0000-0000-000000000012',
-   'Pufferfish',
+   'Rabbit Puffer',
    'سمكة النفاخة - الارنب - الصافي - puffer fish',
    'Lagocephalus lagocephalus',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-n7exrSlj2KM7zHtmrM51bFlgTO-bANvL7LXsG271CzwCfMHgQ8cVa90eMSB_i4Jceqikq84ZwdPkTSSUR12zE6UBi-ZBvFuHM2iq-zxfRGBvjtwAPfRfDOtsfaaJD43apz9k5rEY3Ob6/s320/20190616_033846.png',
-   'The oceanic pufferfish, known as النفاخة or الارنب, inflates into a spiky ball when threatened. A nuisance bycatch for surf anglers, it bites through leaders with its powerful beak-like teeth. Do not eat — its organs contain tetrodotoxin. Always handle with care and return to the water.',
+   'The rabbit puffer, known as النفاخة or الارنب, inflates into a spiky ball when threatened. A nuisance bycatch for surf anglers, it bites through leaders with its powerful beak-like teeth. Do not eat — its organs contain tetrodotoxin. Always handle with care and return to the water.',
    '{"wind_max_kmh":30,"wave_max_m":2.0}'::jsonb),
 
   -- 13 · الراية / الراي / raya
@@ -194,11 +194,11 @@ values
 
   -- 18 · الفار / rat
   ('33333333-0000-0000-0000-000000000018',
-   'Ratfish / Rabbitfish',
+   'Grey Triggerfish',
    'الفار-rat',
-   'Chimaera monstrosa',
+   'Balistes capriscus',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEigE5l4VSTe6lqW_PgGRKMCUZ7JhJgEUIuCtAcCCxzOU6OISdLxw8KmOOZBbRuEU4z40golt7AlipcHRnDipnVQDd5dEe6-WmOQ060kHaZ-1x1btF_BKkF0hzznypL61adFsWMYTNXHDCpw/s320/20190616_034751.png',
-   'The ghost shark or ratfish, known locally as الفار, is a deep-water cartilaginous fish occasionally caught from shore on deep rocky ground. Its large eyes, tapering rat-like tail, and venomous dorsal spine make it unmistakable. An unusual bycatch along the deeper Souss-Massa headlands.',
+   'The grey triggerfish, called الفار locally, is a deep disc-shaped grey fish with tough skin, a small beak-like mouth and a locking dorsal spine. It crushes shellfish and sea urchins over rocky and sandy ground and fights hard for its size.',
    '{"wind_max_kmh":20,"wave_max_m":1.5,"time_of_day":["night"]}'::jsonb),
 
   -- 19 · بونيتو / bonito
@@ -221,11 +221,11 @@ values
 
   -- 21 · الحجلة / el hajla
   ('33333333-0000-0000-0000-000000000021',
-   'Banded Sea Bream',
+   'Comber',
    'الحجلة-el hajla',
-   'Diplodus vulgaris',
+   'Serranus cabrilla',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh14BBF4jp-9oNX0-bo9qIGv6LK6lX28uhd0Am50_Hdzafz_mzCOXUNGa0e_qFwx2EZYJmSV-KdCdLrON0ovmp0SKyk9UdWtAz5IJEpZtKpRlUHpUfN4HHXSDZGU96lV_dBuLstROmZfiW3/s320/20190616_033713.png',
-   'The two-banded sea bream, known as الحجلة, is identified by two distinct dark bands — one behind the head and one near the tail. A common and feisty species of rocky and sandy-rocky mixed ground, it feeds on worms, shellfish, and seaweed. A reliable target year-round on all spot types.',
+   'The comber, called الحجلة locally, is a mottled orange-brown rock fish of the sea-perch family, common on rocky and weedy ground. It is a bold biter on small baits and is often caught from the rocks along the Souss-Massa coast.',
    '{"tide_state":"rising","wind_max_kmh":25,"wave_max_m":1.5}'::jsonb),
 
   -- 22 · اولاح / awla7
@@ -239,11 +239,11 @@ values
 
   -- 23 · المعزة / Goat (goatfish)
   ('33333333-0000-0000-0000-000000000023',
-   'Red Mullet',
+   'Canary Drum',
    'المعزة-Goat',
-   'Mullus surmuletus',
+   'Umbrina canariensis',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDfYzt1klgX_bSUY1xgfWIGCmvLLRSYPgwP6-pgZm8TpXzCsYQyCvLBpOeH0bI7ZMNcMGOpHdhrgMRzSuVzUTCYpyoQSWiT8iLmag9yZM1-Uta0I7oUXpxl4PoibK-buHuYhaWatqbNYJj/s320/20190616_035036.png',
-   'The striped red mullet, nicknamed المعزة (the goat) for its chin barbels, uses those sensitive feelers to probe sand for worms and crustaceans. A brightly coloured and very tasty fish, it is caught on light bottom rigs over sandy and mixed ground. A prized bycatch and target on Moroccan beaches.',
+   'The canary drum, called المعزة or ombrine locally, is a silvery-bronze fish of sandy ground near rocks, related to the meagre. It feeds on shrimp, worms and small crustaceans, is most active at dusk and night, and is prized for the table.',
    '{"tide_state":"rising","wind_max_kmh":20,"wave_max_m":1.0}'::jsonb),
 
   -- 24 · الدانتي / dante
@@ -275,11 +275,11 @@ values
 
   -- 27 · بولبرادع / فوم شيخ / boulbrada3
   ('33333333-0000-0000-0000-000000000027',
-   'Annular Sea Bream',
+   'Zebra Seabream',
    'بولبرادع- فوم شيخ-boulbrada3',
-   'Diplodus annularis',
+   'Diplodus cervinus',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRP1K_MwoxRgcCmlaMTrN99pzyaSiXCQhxCtpl_KyO745Kxz5F2Kcf7j2na97uyRYiEdOSc2CInqVvjiQw69AYioQP3Tos8dCfWa21WWJ0YFsZl3A9l12CU9mA9GhkPIncgWaLfhWNto8P/s320/20190616_034646.png',
-   'The annular sea bream, locally called بولبرادع or فوم شيخ, is a small and abundant bream recognised by a black ring at the tail base. Common in shallow rocky and weedy areas, it bites readily on small baits and is a favourite species for light-tackle fishing from the rocks. Present year-round.',
+   'The zebra seabream, called بولبرادع locally, is a deep-bodied seabream with four or five thick dark vertical bands. It lives around rocks and burrows near sand, crushes shellfish and sea urchins with strong teeth, and can grow to several kilos.',
    '{"wind_max_kmh":25,"wave_max_m":1.5}'::jsonb),
 
   -- 28 · الاخطبوط / ازايز / الروطال / octopus
@@ -311,20 +311,20 @@ values
 
   -- 31 · توينبة / twinba
   ('33333333-0000-0000-0000-000000000031',
-   'Painted Comber',
+   'Common Pandora',
    'توينبة-twinba',
-   'Serranus scriba',
+   'Pagellus erythrinus',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdgHM2vOxtOL9KU0yfVrSpvSQYdiadBi4cAgmj0AQ8IwnEBky-PO07oCmHD1KgO-FZfCk1hj82_Elmt7S9dUjvzeluJ7Rzio4D1IfP4PCHYSzBZbZ3k0xn0DZ3v86EBtAnfEdFeY5uwtga/s320/20190616_033808.png',
-   'The painted comber, called توينبة locally, is a small and vividly patterned grouper relative of shallow rocky and weedy ground. Identifiable by its colourful marbled markings and a distinctive blue spot on its belly. A bold biter, common year-round on rocky Souss-Massa spots.',
+   'The common pandora, called توينبة locally, is a silvery-pink seabream of the pajou family, very similar to the breka. It lives over sandy and rocky ground and is caught on bottom rigs with small pieces of sardine, squid or octopus.',
    '{"wind_max_kmh":25,"wave_max_m":1.5}'::jsonb),
 
   -- 32 · حلامة / 7lama
   ('33333333-0000-0000-0000-000000000032',
-   'Smooth Sole',
+   'Salema',
    'حلامة -7lama',
-   'Pegusa lascaris',
+   'Sarpa salpa',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDstBwQ5RSPWpl0fLGmOzysqBvNb_czwAF0ZjIJiRcR2V9dp0476-W7iQx5aRp5fPVETMhcfhYKHSe2vLkUMcuO5aMhUBLE3oOMbGcgG3vnzam89Xnmrd_F4FlvgTJMqNy9WnIXANwfzvp/s320/20190616_035434.png',
-   'The sand sole, called حلامة, is a smaller flatfish of sandy beaches similar to the common sole but rougher-skinned. It buries in clean sand close to shore and is most active after dark. Caught on fine bottom rigs baited with ragworm, it is a quality table fish well known to local Moroccan anglers.',
+   'The salema, called حلامة locally, is a silver seabream with ten to twelve golden longitudinal stripes. It swims in schools over rocks and seagrass, grazing mainly on algae, and is caught on light float rigs with bread or dough baits.',
    '{"tide_state":"rising","wind_max_kmh":18,"wave_max_m":0.8,"time_of_day":["night","dusk"]}'::jsonb),
 
   -- 33 · الرمولي / الحنبل / المرمار / Marbré
@@ -347,7 +347,7 @@ values
 
   -- 35 · الشخار / chekhar
   ('33333333-0000-0000-0000-000000000035',
-   'Gilt-head Porgy / Sharpsnout Bream',
+   'Sharpsnout Bream',
    'الشخار-chekhar',
    'Diplodus puntazzo',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiZPuFffelmTE0y44Iixkbk_5FEKcfdYy5rgFrMtRridMG6whSdLKwPDzapS0aVLjxKPEBatOfBYb-blMvm8OeUkNao7OTyK9fGzQ3-EO5O9_R6wk8AZeaECZiti4Xt856m-lWPg81EJB6D/s320/20190616_033926.png',
@@ -383,11 +383,11 @@ values
 
   -- 39 · باجو رويال / روكيرة / pajou
   ('33333333-0000-0000-0000-000000000039',
-   'Greater Amberjack',
+   'Red-banded Seabream',
    'باجو رويال-روكيرة-pajou',
-   'Seriola dumerili',
+   'Pagrus auriga',
    'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHDy2Dt4rXcEgvSeiwjAw1Lkl5oTr41RUIkxTy89RFuj53odUxuYjDHktWHoPpallCW3qgpwoNSYRRhNcLrxn_sIuxuiWMHBer5HSg-C0XrbR6YUuPMeo0_gUy6QRSTsRaeB3-8xXUiDZ_/s320/pqjo-removebg-preview.png',
-   'The greater amberjack, called باجو رويال or pajou, is one of the most powerful pelagic sport fish of the Moroccan Atlantic. A hard-running, deep-diving predator that hunts around offshore rocks and headlands, it attacks large lures and live baits with tremendous force. A trophy species that tests tackle and angler alike.',
+   'The red-banded seabream, called باجو رويال or pajou locally, is a prized pink-red seabream with bold vertical bands and a spiny dorsal fin. It lives over deeper rocky ground and is a trophy table fish along the Moroccan Atlantic coast.',
    '{"wind_max_kmh":25,"wave_max_m":2.0,"time_of_day":["dawn","morning","dusk"]}'::jsonb),
 
   -- 40 · البوري / ثكاوة / tagawa / bouri
@@ -425,18 +425,18 @@ from (values
   ('tifnit', '33333333-0000-0000-0000-000000000006', '{1,2,3,10,11,12}'::smallint[],     'occasional', 'Bass around the rocky edges in winter.'),
   ('tifnit', '33333333-0000-0000-0000-000000000002', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'Scorpionfish (رascasse) hiding in rock crevices year-round.'),
   ('tifnit', '33333333-0000-0000-0000-000000000020', '{5,6,7,8,9}'::smallint[],          'rare',       'Dusky grouper on the deeper rocky sections in summer.'),
-  ('tifnit', '33333333-0000-0000-0000-000000000021', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'Banded sea bream (الحجلة) on all rocky sections.'),
+  ('tifnit', '33333333-0000-0000-0000-000000000021', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'Comber (الحجلة) on all rocky sections.'),
   ('tifnit', '33333333-0000-0000-0000-000000000026', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'White sea bream (شرغو) year-round from the rocks.'),
   ('tifnit', '33333333-0000-0000-0000-000000000016', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'occasional', 'Moray eel in deep crevices.'),
-  ('tifnit', '33333333-0000-0000-0000-000000000039', '{6,7,8,9}'::smallint[],            'rare',       'Amberjack (باجو) passes summer headlands.'),
+  ('tifnit', '33333333-0000-0000-0000-000000000039', '{6,7,8,9}'::smallint[],            'rare',       'Red-banded seabream (باجو رويال) passes summer headlands.'),
   ('tifnit', '33333333-0000-0000-0000-000000000019', '{8,9,10}'::smallint[],             'occasional', 'Bonito chasing sardines close to the rocks in autumn.'),
 
   -- ── Douira (mixed beach + rock) ────────────────────────────────────────────
   ('douira', '33333333-0000-0000-0000-000000000025', '{4,5,6,7,8,9,10}'::smallint[],    'common',     'Gilthead bream over sand and mixed bottom.'),
   ('douira', '33333333-0000-0000-0000-000000000040', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Reliable mullet in the surf and channels.'),
-  ('douira', '33333333-0000-0000-0000-000000000001', '{5,6,7,8}'::smallint[],           'occasional', 'Summer corbina in the surf.'),
+  ('douira', '33333333-0000-0000-0000-000000000001', '{5,6,7,8}'::smallint[],           'occasional', 'Summer meagre in the surf.'),
   ('douira', '33333333-0000-0000-0000-000000000033', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common', 'Marbled bream (الرمولي) a staple of the sandy sections.'),
-  ('douira', '33333333-0000-0000-0000-000000000023', '{3,4,5,6,7,8,9,10}'::smallint[],  'common',     'Red mullet (المعزة) working the sandy bottom.'),
+  ('douira', '33333333-0000-0000-0000-000000000023', '{3,4,5,6,7,8,9,10}'::smallint[],  'common',     'Canary drum (المعزة) working the sandy bottom.'),
   ('douira', '33333333-0000-0000-0000-000000000009', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'occasional', 'Small-spotted catshark on bottom rigs after dark.'),
   ('douira', '33333333-0000-0000-0000-000000000008', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',   'Conger (الصنور) in the rocky patches after dark.'),
 
@@ -461,7 +461,7 @@ from (values
   ('aglou', '33333333-0000-0000-0000-000000000025', '{4,5,6,7,8,9,10}'::smallint[],     'common',     'Gilthead bream near the rock formations.'),
   ('aglou', '33333333-0000-0000-0000-000000000028', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'occasional', 'Octopus on the rocky patches.'),
   ('aglou', '33333333-0000-0000-0000-000000000004', '{11,12,1,2,3}'::smallint[],        'occasional', 'Chub mackerel in cooler months.'),
-  ('aglou', '33333333-0000-0000-0000-000000000021', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'Banded sea bream (الحجلة) on the rocky sections.'),
+  ('aglou', '33333333-0000-0000-0000-000000000021', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'Comber (الحجلة) on the rocky sections.'),
   ('aglou', '33333333-0000-0000-0000-000000000026', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'White sea bream (شرغو) year-round.'),
   ('aglou', '33333333-0000-0000-0000-000000000030', '{3,4,5,9,10}'::smallint[],         'occasional', 'Cuttlefish (سيبيا) close inshore in spring and autumn.'),
   ('aglou', '33333333-0000-0000-0000-000000000002', '{1,2,3,4,5,6,7,8,9,10,11,12}'::smallint[], 'common',     'Scorpionfish on the rocky ground year-round.'),
