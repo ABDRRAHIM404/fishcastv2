@@ -21,6 +21,7 @@ import { starsForWindow } from '@/lib/forecast-ui/easy';
 import type { CustomBestWindow } from '@/lib/custom-points/service';
 import type { Spot } from '@/types/spot';
 import type { Species } from '@/types/species';
+import { CursorFish } from './cursor-fish';
 import styles from './homepage.module.css';
 
 interface LiveWindow {
@@ -237,6 +238,7 @@ export function Homepage({
 
   return (
     <div className={styles.home}>
+      <CursorFish />
       <nav className={styles.pillNav} aria-label={t('nav.primary')}>
         <a href="#pick">{t('home.nav.pick')}</a>
         <a href="#best">{t('home.nav.best')}</a>

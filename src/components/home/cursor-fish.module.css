@@ -1,0 +1,54 @@
+/* Cursor fish school: fixed overlay, never intercepts input, sits below
+   the shell header / pill nav (z-30/40) and modals (z-50). */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fish {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.fish svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Tail wiggle while swimming. */
+.tail {
+  transform-origin: 10px 14px;
+  animation: tailWiggle 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes tailWiggle {
+  from {
+    transform: rotate(-13deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  border: 1.5px solid rgb(165 243 252 / 0.9);
+  background: rgb(207 250 254 / 0.22);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    display: none;
+  }
+}
