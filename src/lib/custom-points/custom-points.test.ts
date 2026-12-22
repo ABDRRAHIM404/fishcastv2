@@ -200,6 +200,56 @@ describe('best window and daily summary', () => {
     expect(Object.keys(window ?? {})).not.toContain('score');
   });
 
+  function tideHour(
+    hourUtc: number,
+    wind: number,
+    swell: number,
+    seaLevel: number
+  ): CustomHourlyPoint {
+    return {
+      ...hour(
+        `2026-12-22T${String(hourUtc).padStart(2, '0')}:00:00.000Z`,
+        wind,
+        swell
+      ),
+      seaLevelM: seaLevel,
+    };
+  }
+  // Sea level peaking (high tide) at 12:00 UTC.
+  const tideCurve = [0, 0.2, 0.5, 0.9, 1.3, 1.6, 1.8, 1.9, 1.95, 1.98, 2, 2.05, 2.1, 2.05, 2, 1.98, 1.95, 1.9, 1.8, 1.6, 1.3, 0.9, 0.5, 0.2];
+
+  it('centres the window on high tide when conditions are equal', () => {
+    const day = tideCurve.map((level, h) => tideHour(h, 10, 1, level));
+    const window = bestWindowForHours(day);
+    expect(window?.start).toBe('2026-12-22T11:00:00.000Z');
+    expect(window?.highTideTime).toBe('2026-12-22T12:00:00.000Z');
+    expect(window?.quality).toBe('good');
+    expect(window?.problems).toEqual([]);
+  });
+
+  it('high-tide proximity beats a calmer slack-water window', () => {
+    const day = tideCurve.map((level, h) =>
+      // Very calm early (far from high tide), breezier around high tide.
+      tideHour(h, h < 6 ? 2 : 15, 1, level)
+    );
+    const window = bestWindowForHours(day);
+    expect(window?.start).toBe('2026-12-22T11:00:00.000Z');
+  });
+
+  it('penalizes big swell and flags the least-bad window honestly', () => {
+    const rough = tideCurve.map((level, h) => tideHour(h, 5, 3, level));
+    const roughWindow = bestWindowForHours(rough);
+    expect(roughWindow?.quality).toBe('leastBad');
+    expect(roughWindow?.problems).toContain('bigSwell');
+
+    const mixed = tideCurve.map((level, h) =>
+      // Big swell around high tide, moderate swell in the evening.
+      tideHour(h, 8, h >= 9 && h <= 15 ? 2.8 : 1, level)
+    );
+    const mixedWindow = bestWindowForHours(mixed);
+    expect(mixedWindow?.avgSwellHeightM).toBeLessThanOrEqual(1.5);
+  });
+
   it('summarizes a day with ranges and its best window', () => {
     const daily = summarizeDaily(hours);
     expect(daily).toHaveLength(1);

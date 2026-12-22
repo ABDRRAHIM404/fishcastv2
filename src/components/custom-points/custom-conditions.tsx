@@ -11,19 +11,17 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowLeft, CalendarDays, Clock, Cloud, Droplets, Sparkles, Sun, Waves, Wind } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Clock, Cloud, Droplets, Sun, Waves, Wind } from 'lucide-react';
 import { MarineCard, MarineMetric } from '@/components/marine/marine-card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useI18n } from '@/i18n/provider';
-import type { CustomConditions } from '@/lib/custom-points/service';
+import type { CustomBestWindow, CustomConditions } from '@/lib/custom-points/service';
 import { SavePlace } from '@/components/saved-places/save-place';
 import { PremiumCard } from '@/components/spot/premium-card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { formatDayLabel, formatTime } from '@/i18n/formatting';
 import { tideStatus } from '@/i18n/presentation';
-import type { CustomAiSummary } from '@/lib/custom-points/ai';
 
 type State =
   | { kind: 'loading' }
@@ -55,83 +53,64 @@ function dateKeyOf(iso: string): string {
   }).format(new Date(iso));
 }
 
-function AiSummarySection({
-  latitude,
-  longitude,
+/**
+ * Deterministic "why this window" explanation, generated from the data
+ * itself (tide, swell, wind). No AI, no invented local knowledge.
+ */
+function WhyWindowSection({
+  bestWindow,
 }: {
-  latitude: number;
-  longitude: number;
+  bestWindow: CustomBestWindow | null;
 }) {
   const { locale, t } = useI18n();
-  const [state, setState] = useState<
-    | { kind: 'loading' }
-    | { kind: 'error' }
-    | { kind: 'ok'; data: CustomAiSummary }
-  >({ kind: 'loading' });
-
-  useEffect(() => {
-    let cancelled = false;
-    setState({ kind: 'loading' });
-    fetch(
-      `/api/conditions/ai?lat=${latitude}&lng=${longitude}&locale=${locale}`
-    )
-      .then(async (response) => {
-        const body = (await response.json().catch(() => null)) as
-          | CustomAiSummary
-          | null;
-        if (cancelled) return;
-        if (response.ok && body && typeof body.summary === 'string') {
-          setState({ kind: 'ok', data: body });
-        } else {
-          setState({ kind: 'error' });
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setState({ kind: 'error' });
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [latitude, longitude, locale]);
-
+  if (!bestWindow) return null;
+  const range = `${formatTime(locale, bestWindow.start)}–${formatTime(locale, bestWindow.end)}`;
+  const parts: string[] = [];
+  if (bestWindow.highTideTime) {
+    const time = formatTime(locale, bestWindow.highTideTime);
+    parts.push(
+      bestWindow.problems.includes('awayFromHighTide')
+        ? t('custom.whyHighTideAt', { time })
+        : t('custom.whyAroundHighTide', { time })
+    );
+  }
+  if (bestWindow.avgSwellHeightM !== null) {
+    parts.push(
+      `${t('custom.swell')} ${bestWindow.avgSwellHeightM.toFixed(1)} m`
+    );
+  }
+  if (bestWindow.avgWindKmh !== null) {
+    parts.push(`${t('custom.wind')} ${Math.round(bestWindow.avgWindKmh)} km/h`);
+  }
+  const problemLabels = bestWindow.problems.map((problem) =>
+    problem === 'bigSwell'
+      ? t('custom.problemBigSwell')
+      : problem === 'strongWind'
+        ? t('custom.problemStrongWind')
+        : problem === 'flatSea'
+          ? t('custom.problemFlatSea')
+          : t('custom.problemAwayFromHighTide')
+  );
   return (
     <PremiumCard className="p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <Sparkles className="size-5 text-primary" aria-hidden />
-        <h2 className="font-display text-h3">{t('custom.aiTitle')}</h2>
-        {state.kind === 'ok' ? (
-          <Badge variant="outline">
-            {state.data.source === 'gemini'
-              ? t('ai.generated')
-              : t('ai.fallback')}
-          </Badge>
-        ) : null}
+        <Clock className="size-5 text-primary" aria-hidden />
+        <h2 className="font-display text-h3">{t('custom.whyTitle')}</h2>
       </div>
-      {state.kind === 'loading' ? (
-        <div className="mt-4 space-y-3" role="status" aria-label={t('custom.aiLoading')}>
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-5/6" />
-        </div>
-      ) : state.kind === 'error' ? (
-        <p className="mt-4 text-sm text-muted-foreground">
-          {t('custom.aiUnavailable')}
+      <p className="mt-3 text-body-lg text-muted-foreground" dir="auto">
+        {bestWindow.quality === 'leastBad' ? (
+          <>{t('custom.whyLeastBad')} </>
+        ) : null}
+        <span className="font-semibold text-foreground tabular-nums" dir="ltr">
+          {range}
+        </span>
+        {parts.length ? <> — {parts.join(', ')}.</> : null}
+      </p>
+      {problemLabels.length > 0 ? (
+        <p className="mt-2 text-sm text-muted-foreground" dir="auto">
+          {problemLabels.join(' · ')}
         </p>
-      ) : (
-        <div className="mt-4 space-y-3">
-          <p className="text-body-lg text-muted-foreground" dir="auto">
-            {state.data.summary}
-          </p>
-          {state.data.tips.length > 0 ? (
-            <ul className="list-disc space-y-1 ps-5 text-sm text-muted-foreground">
-              {state.data.tips.map((tip) => (
-                <li key={tip} dir="auto">
-                  {tip}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-      )}
+      ) : null}
     </PremiumCard>
   );
 }
@@ -347,7 +326,7 @@ export function CustomConditionsView({
             </section>
           </div>
 
-          <AiSummarySection latitude={latitude} longitude={longitude} />
+          <WhyWindowSection bestWindow={state.data.bestWindow} />
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <MarineCard

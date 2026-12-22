@@ -54,6 +54,12 @@ export interface CustomHourlyPoint {
   precipitationMm: number | null;
 }
 
+export type BestWindowProblem =
+  | 'bigSwell'
+  | 'strongWind'
+  | 'flatSea'
+  | 'awayFromHighTide';
+
 export interface CustomBestWindow {
   start: string;
   end: string;
@@ -61,6 +67,11 @@ export interface CustomBestWindow {
   avgGustKmh: number | null;
   avgWaveHeightM: number | null;
   avgSwellHeightM: number | null;
+  /** High tide nearest the window midpoint, when tide data exists. */
+  highTideTime: string | null;
+  /** 'leastBad' when even the best window has big swell or strong wind. */
+  quality: 'good' | 'leastBad';
+  problems: BestWindowProblem[];
 }
 
 export interface CustomDailySummary {
@@ -177,14 +188,70 @@ function maxOf(values: (number | null)[]): number | null {
   return nums.length ? Math.max(...nums) : null;
 }
 
-/** Internal calmness ranking only — never exposed as a score. */
-function hourPenalty(point: CustomHourlyPoint): number {
-  let penalty = 0;
-  penalty += point.windSpeedKmh === null ? 0.5 : point.windSpeedKmh / 30;
-  penalty += point.windGustKmh === null ? 0.25 : point.windGustKmh / 60;
-  penalty += point.waveHeightM === null ? 0.5 : point.waveHeightM * 1.2;
-  penalty += point.swellHeightM === null ? 0.25 : point.swellHeightM;
-  penalty += (point.precipitationMm ?? 0) * 2;
+/**
+ * Rule-based best window (owner model, verified): moving water around
+ * high tide ±2h, moderate swell 0.5–1.5 m (not flat, not big), light
+ * wind <20 km/h. Internal ranking only — never exposed as a score.
+ *
+ * Per-hour penalty weights:
+ * - Tide: distance d hours to nearest high tide. d≤2 → d×0.15 (≤0.3);
+ *   beyond → 0.3+(d−2)×0.35, so slack low water (~6h) ≈1.7.
+ *   No tide data → 0.6 neutral.
+ * - Swell s (wave height as fallback): 0.5–1.5 ideal → 0.1×|s−1|;
+ *   flat s<0.5 → 0.25+(0.5−s)×0.8; big s>1.5 → (s−1.5)×1.6, plus
+ *   (s−2.5)×2 beyond 2.5 m. Missing → 0.5.
+ * - Wind w: ≤20 → w/40 (≤0.5); above → 0.5+(w−20)/12.
+ *   Gusts g: ≤30 → g/100; above → 0.3+(g−30)/25. Missing → 0.5/0.25.
+ * - Rain: +1.5 per mm.
+ */
+export function highTideTimes(hours: CustomHourlyPoint[]): number[] {
+  const peaks: number[] = [];
+  for (let i = 1; i + 1 < hours.length; i += 1) {
+    const prev = hours[i - 1]!.seaLevelM;
+    const curr = hours[i]!.seaLevelM;
+    const next = hours[i + 1]!.seaLevelM;
+    if (prev === null || curr === null || next === null) continue;
+    if (curr >= prev && curr > next) {
+      // Parabolic refinement of the peak time between hourly samples.
+      const denom = prev - 2 * curr + next;
+      const offsetH = denom !== 0 ? (0.5 * (prev - next)) / denom : 0;
+      const clamped = Math.max(-1, Math.min(1, offsetH));
+      peaks.push(new Date(hours[i]!.time).getTime() + clamped * 3600_000);
+    }
+  }
+  return peaks;
+}
+
+function tidePenalty(timeMs: number, peaks: number[]): number {
+  if (!peaks.length) return 0.6;
+  const d =
+    Math.min(...peaks.map((peak) => Math.abs(timeMs - peak))) / 3600_000;
+  return d <= 2 ? d * 0.15 : 0.3 + (d - 2) * 0.35;
+}
+
+function swellPenalty(swell: number | null): number {
+  if (swell === null) return 0.5;
+  if (swell < 0.5) return 0.25 + (0.5 - swell) * 0.8;
+  if (swell <= 1.5) return Math.abs(swell - 1) * 0.1;
+  return (swell - 1.5) * 1.6 + Math.max(0, swell - 2.5) * 2;
+}
+
+function hourPenalty(point: CustomHourlyPoint, peaks: number[]): number {
+  let penalty = tidePenalty(new Date(point.time).getTime(), peaks);
+  penalty += swellPenalty(point.swellHeightM ?? point.waveHeightM);
+  penalty +=
+    point.windSpeedKmh === null
+      ? 0.5
+      : point.windSpeedKmh <= 20
+        ? point.windSpeedKmh / 40
+        : 0.5 + (point.windSpeedKmh - 20) / 12;
+  penalty +=
+    point.windGustKmh === null
+      ? 0.25
+      : point.windGustKmh <= 30
+        ? point.windGustKmh / 100
+        : 0.3 + (point.windGustKmh - 30) / 25;
+  penalty += (point.precipitationMm ?? 0) * 1.5;
   return penalty;
 }
 
@@ -192,7 +259,8 @@ const WINDOW_HOURS = 3;
 
 export function bestWindowForHours(
   hours: CustomHourlyPoint[],
-  notBeforeMs = 0
+  notBeforeMs = 0,
+  peaks: number[] = highTideTimes(hours)
 ): CustomBestWindow | null {
   let best: { points: CustomHourlyPoint[]; penalty: number } | null = null;
   for (let i = 0; i + WINDOW_HOURS <= hours.length; i += 1) {
@@ -202,27 +270,60 @@ export function bestWindowForHours(
       (point) => point.windSpeedKmh !== null || point.waveHeightM !== null
     ).length;
     if (withData < 2) continue;
-    const penalty = points.reduce((sum, point) => sum + hourPenalty(point), 0);
+    const penalty = points.reduce(
+      (sum, point) => sum + hourPenalty(point, peaks),
+      0
+    );
     if (!best || penalty < best.penalty) best = { points, penalty };
   }
   if (!best) return null;
   const start = best.points[0]!.time;
-  const end = new Date(
-    new Date(best.points[best.points.length - 1]!.time).getTime() + 3600_000
-  ).toISOString();
+  const endMs =
+    new Date(best.points[best.points.length - 1]!.time).getTime() + 3600_000;
+  const midMs = (new Date(start).getTime() + endMs) / 2;
+  const nearestPeak = peaks.length
+    ? peaks.reduce((a, b) =>
+        Math.abs(b - midMs) < Math.abs(a - midMs) ? b : a
+      )
+    : null;
+  const avgWindKmh = avg(best.points.map((point) => point.windSpeedKmh));
+  const avgGustKmh = avg(best.points.map((point) => point.windGustKmh));
+  const avgSwellHeightM = avg(
+    best.points.map((point) => point.swellHeightM ?? point.waveHeightM)
+  );
+  const problems: BestWindowProblem[] = [];
+  if (avgSwellHeightM !== null && avgSwellHeightM > 1.5)
+    problems.push('bigSwell');
+  if (avgSwellHeightM !== null && avgSwellHeightM < 0.3)
+    problems.push('flatSea');
+  if (
+    (avgWindKmh !== null && avgWindKmh > 20) ||
+    (avgGustKmh !== null && avgGustKmh > 35)
+  )
+    problems.push('strongWind');
+  if (nearestPeak !== null && Math.abs(midMs - nearestPeak) > 2.5 * 3600_000)
+    problems.push('awayFromHighTide');
   return {
     start,
-    end,
-    avgWindKmh: avg(best.points.map((point) => point.windSpeedKmh)),
-    avgGustKmh: avg(best.points.map((point) => point.windGustKmh)),
+    end: new Date(endMs).toISOString(),
+    avgWindKmh,
+    avgGustKmh,
     avgWaveHeightM: avg(best.points.map((point) => point.waveHeightM)),
-    avgSwellHeightM: avg(best.points.map((point) => point.swellHeightM)),
+    avgSwellHeightM,
+    highTideTime:
+      nearestPeak !== null ? new Date(nearestPeak).toISOString() : null,
+    quality:
+      problems.includes('bigSwell') || problems.includes('strongWind')
+        ? 'leastBad'
+        : 'good',
+    problems,
   };
 }
 
 export function summarizeDaily(
   hourly: CustomHourlyPoint[]
 ): CustomDailySummary[] {
+  const peaks = highTideTimes(hourly);
   const byDate = new Map<string, CustomHourlyPoint[]>();
   for (const point of hourly) {
     let date: string;
@@ -253,7 +354,7 @@ export function summarizeDaily(
           .filter((v): v is number => v !== null && Number.isFinite(v));
         return nums.length ? nums.reduce((a, b) => a + b, 0) : null;
       })(),
-      bestWindow: bestWindowForHours(hours),
+      bestWindow: bestWindowForHours(hours, 0, peaks),
     }));
 }
 
@@ -332,7 +433,11 @@ async function defaultLoadConditions(
     astronomy: section(astronomy, cachedAt),
     hourly,
     bestWindow:
-      bestWindowForHours(todayHours, generatedAt.getTime()) ??
+      bestWindowForHours(
+        todayHours,
+        generatedAt.getTime(),
+        highTideTimes(hourly)
+      ) ??
       daily[0]?.bestWindow ??
       null,
     daily,
