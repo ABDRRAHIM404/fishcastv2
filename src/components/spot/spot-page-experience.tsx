@@ -17,8 +17,8 @@ import { SpeciesSection, type SpeciesFlags } from '@/components/species/species-
 import { SpotGuide } from '@/components/spot/spot-guide';
 import { SpotHero } from '@/components/spot/spot-hero';
 import { Button } from '@/components/ui/button';
-import type { ForecastInterval, ForecastScope, ForecastView } from '@/lib/forecast-ui/types';
-import { localizedSpotName } from '@/lib/forecast-ui/spots';
+import type { ForecastInterval, ForecastScope, ForecastView } from '@/lib/forecast/ui/types';
+import { localizedSpotName } from '@/lib/forecast/ui/spots';
 import type { SpotPhoto } from '@/lib/spots/photos';
 import {
   spotPageSectionOrDefault,

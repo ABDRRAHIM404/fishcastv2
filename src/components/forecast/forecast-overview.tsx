@@ -16,9 +16,9 @@ import type {
   ForecastDailySummary,
   ForecastPeriod,
   ForecastView,
-} from '@/lib/forecast-ui/types';
+} from '@/lib/forecast/ui/types';
 import { cn } from '@/lib/utils';
-import { isUrgentSafetyStatus } from '@/lib/forecast-ui/presentation';
+import { isUrgentSafetyStatus } from '@/lib/forecast/ui/presentation';
 import { useI18n } from '@/i18n/provider';
 import { formatDayLabel, formatFullDate, formatMeasurement, formatPercentage, formatScore, formatTime } from '@/i18n/formatting';
 import {

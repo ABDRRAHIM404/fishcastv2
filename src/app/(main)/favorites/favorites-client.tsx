@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useLocalFavorites } from '@/hooks/use-local-favorites';
 import type { Spot } from '@/types/spot';
 import { useI18n } from '@/i18n/provider';
-import { localizedSpotName } from '@/lib/forecast-ui/spots';
+import { localizedSpotName } from '@/lib/forecast/ui/spots';
 
 export function FavoritesClient({ spots }: { spots: Spot[] }) {
   const { locale, t } = useI18n();

@@ -4,14 +4,14 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react';
 import { ForecastHelp, type ForecastHelpKey } from '@/components/forecast/forecast-help';
 import { Button } from '@/components/ui/button';
-import { directionArrowFrom } from '@/lib/forecast-ui/labels';
+import { directionArrowFrom } from '@/lib/forecast/ui/labels';
 import {
   FORECAST_TABLE_GROUPS,
   parseForecastTablePreference,
   type ForecastTableGroup,
   type ForecastTableMode,
-} from '@/lib/forecast-ui/preferences';
-import type { ForecastPeriod } from '@/lib/forecast-ui/types';
+} from '@/lib/forecast/ui/preferences';
+import type { ForecastPeriod } from '@/lib/forecast/ui/types';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/i18n/provider';
 import { formatDayLabel, formatMeasurement, formatNumber, formatPercentage, formatScore, formatTime } from '@/i18n/formatting';

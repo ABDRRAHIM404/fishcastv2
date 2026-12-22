@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { dateInForecastRange } from '@/lib/forecast-ui/query';
-import { getProgressiveForecastContext } from '@/lib/forecast-ui/service';
-import type { ForecastStreamEvent } from '@/lib/forecast-ui/types';
+import { dateInForecastRange } from '@/lib/forecast/ui/query';
+import { getProgressiveForecastContext } from '@/lib/forecast/ui/service';
+import type { ForecastStreamEvent } from '@/lib/forecast/ui/types';
 import { getActiveSpots, getSpotBySlug } from '@/lib/spots/queries';
 import { todayProductDate } from '@/lib/time/casablanca';
 

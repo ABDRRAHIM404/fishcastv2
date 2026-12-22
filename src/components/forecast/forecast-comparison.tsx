@@ -3,12 +3,12 @@
 import { useEffect, useState } from 'react';
 import { GitCompareArrows, RotateCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import type { ForecastComparisonResponse } from '@/lib/forecast-ui/types';
-import { isForecastComparisonResponse } from '@/lib/forecast-ui/validation';
+import type { ForecastComparisonResponse } from '@/lib/forecast/ui/types';
+import { isForecastComparisonResponse } from '@/lib/forecast/ui/validation';
 import { useI18n } from '@/i18n/provider';
 import { formatMeasurement, formatPercentage, formatScore, formatTime } from '@/i18n/formatting';
 import { confidenceStatus, fishingStatus, safetyStatus, windRelationshipStatus } from '@/i18n/presentation';
-import { localizedSpotName } from '@/lib/forecast-ui/spots';
+import { localizedSpotName } from '@/lib/forecast/ui/spots';
 
 type State =
   | { status: 'idle' }

@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { SpotDetailsSkeleton } from '@/components/shared/skeletons';
-import { publicSpotName } from '@/lib/forecast-ui/spots';
+import { publicSpotName } from '@/lib/forecast/ui/spots';
 import { useI18n } from '@/i18n/provider';
 
 function displayNameFromPath(pathname: string, fallbackName: string): string {

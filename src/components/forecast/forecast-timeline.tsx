@@ -4,8 +4,8 @@ import { useMemo } from 'react';
 import { ChevronLeft, ChevronRight, LocateFixed } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { directionArrowFrom } from '@/lib/forecast-ui/labels';
-import type { ForecastPeriod } from '@/lib/forecast-ui/types';
+import { directionArrowFrom } from '@/lib/forecast/ui/labels';
+import type { ForecastPeriod } from '@/lib/forecast/ui/types';
 import { useI18n } from '@/i18n/provider';
 import { formatDayLabel, formatMeasurement, formatPercentage, formatScore, formatTime } from '@/i18n/formatting';
 import {

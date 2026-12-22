@@ -9,7 +9,7 @@ import { buttonVariants } from '@/components/ui/button';
 import {
   localizedSpotDescription,
   localizedSpotName,
-} from '@/lib/forecast-ui/spots';
+} from '@/lib/forecast/ui/spots';
 import type { SpotPhoto } from '@/lib/spots/photos';
 import { cn } from '@/lib/utils';
 import type { Spot } from '@/types/spot';

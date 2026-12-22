@@ -1,7 +1,7 @@
 import { AlertTriangle, CheckCircle2, Clock3, Waves, Wind } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { formatTimeLabel } from '@/lib/timeline/format';
-import type { ForecastDailySummary } from '@/lib/forecast-ui/types';
+import { formatTimeLabel } from '@/lib/forecast/timeline/format';
+import type { ForecastDailySummary } from '@/lib/forecast/ui/types';
 
 function qualityVariant(label: ForecastDailySummary['fishing']['label']) {
   if (label === 'Excellent') return 'excellent' as const;

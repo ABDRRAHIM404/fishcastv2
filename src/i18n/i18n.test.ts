@@ -33,7 +33,7 @@ import {
   providerAvailabilityMessage,
   safetyStatus,
 } from '@/i18n/presentation';
-import { publicSpotName } from '@/lib/forecast-ui/spots';
+import { publicSpotName } from '@/lib/forecast/ui/spots';
 import { spotPageSectionOrDefault } from '@/lib/spot-page/state';
 
 describe('locale selection', () => {

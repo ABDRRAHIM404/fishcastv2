@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getActiveSpots, getSpotBySlug } from '@/lib/spots/queries';
-import { getTimelineForSpot, todayLocalDate } from '@/lib/timeline/service';
+import { getTimelineForSpot, todayLocalDate } from '@/lib/forecast/timeline/service';
 import { isProductDate } from '@/lib/time/casablanca';
 
 export const dynamic = 'force-dynamic';

@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server';
 import {
   dateInForecastRange,
   validClockTime,
-} from '@/lib/forecast-ui/query';
-import { getForecastComparison } from '@/lib/forecast-ui/service';
+} from '@/lib/forecast/ui/query';
+import { getForecastComparison } from '@/lib/forecast/ui/service';
 import { todayProductDate } from '@/lib/time/casablanca';
 
 export const dynamic = 'force-dynamic';

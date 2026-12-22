@@ -8,7 +8,7 @@ import {
   monotoneCubicAt,
   toSamples,
   type Sample,
-} from '@/lib/timeline/interpolate';
+} from '@/lib/forecast/timeline/interpolate';
 
 export const TIDE_TIME_ZONE = 'Africa/Casablanca';
 export const TIDE_SOURCE_INTERVAL_MINUTES = 60 as const;

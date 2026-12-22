@@ -16,8 +16,8 @@ import {
 } from 'lucide-react';
 import { useI18n } from '@/i18n/provider';
 import { formatTime } from '@/i18n/formatting';
-import { localizedSpotName } from '@/lib/forecast-ui/spots';
-import { starsForWindow } from '@/lib/forecast-ui/easy';
+import { localizedSpotName } from '@/lib/forecast/ui/spots';
+import { starsForWindow } from '@/lib/forecast/ui/easy';
 import type { CustomBestWindow } from '@/lib/custom-points/service';
 import type { Spot } from '@/types/spot';
 import type { Species } from '@/types/species';

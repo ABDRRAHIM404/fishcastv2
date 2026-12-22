@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getActiveSpots, getSpotBySlug } from '@/lib/spots/queries';
-import { getScoreForSpot } from '@/lib/scoring/service';
+import { getScoreForSpot } from '@/lib/forecast/scoring/service';
 
 // Always run on the server; freshness handled by score_cache + TTL.
 export const dynamic = 'force-dynamic';

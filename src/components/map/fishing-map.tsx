@@ -18,7 +18,7 @@ import type { Spot } from '@/types/spot';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/i18n/provider';
 import { spotTypeLabel } from '@/i18n/presentation';
-import { localizedSpotName } from '@/lib/forecast-ui/spots';
+import { localizedSpotName } from '@/lib/forecast/ui/spots';
 import type { Coordinates } from '@/lib/custom-points/grid';
 import {
   savedPlaceHref,

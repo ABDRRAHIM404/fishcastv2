@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { assessForecastIntegrity } from '@/lib/forecast/integrity';
-import { excellentMarine } from '@/lib/scoring/__fixtures__/marine';
+import { excellentMarine } from '@/lib/forecast/scoring/__fixtures__/marine';
 
 describe('assessForecastIntegrity', () => {
   it('reports complete native provider data at high confidence', () => {

@@ -1,9 +1,9 @@
 import 'server-only';
 import type { MarineConditions } from '@/types/marine';
-import type { ScoreResult } from '@/lib/scoring/types';
+import type { ScoreResult } from '@/lib/forecast/scoring/types';
 import type { SafetyResult } from '@/lib/safety/types';
 import type { ForecastIntegrity } from '@/types/forecast';
-import type { Timeline } from '@/lib/timeline/types';
+import type { Timeline } from '@/lib/forecast/timeline/types';
 import type { SpotSpecies, PreferredConditions } from '@/types/species';
 import { evaluateSuitability } from '@/lib/species/suitability';
 import { isInSeason } from '@/types/species';
@@ -15,7 +15,7 @@ import type {
   AiContextWindow,
   AiContextSpecies,
 } from '@/lib/ai/types';
-import { formatTimeLabel } from '@/lib/timeline/format';
+import { formatTimeLabel } from '@/lib/forecast/timeline/format';
 import { productMonth } from '@/lib/time/casablanca';
 
 /** Minimal spot fields needed for the AI context (no free-text content). */

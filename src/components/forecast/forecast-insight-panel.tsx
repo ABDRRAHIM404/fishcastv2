@@ -1,7 +1,7 @@
 'use client';
 
 import { AlertTriangle, Clock3, Fish, ShieldCheck } from 'lucide-react';
-import type { ForecastDailySummary, ForecastPeriod } from '@/lib/forecast-ui/types';
+import type { ForecastDailySummary, ForecastPeriod } from '@/lib/forecast/ui/types';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/i18n/provider';
 import { formatMeasurement, formatPercentage, formatScore, formatTime } from '@/i18n/formatting';

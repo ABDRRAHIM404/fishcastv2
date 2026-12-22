@@ -13,8 +13,8 @@ import {
   shouldRequestForecast,
   subscribeForecastRequest,
   type ForecastCacheFreshness,
-} from '@/lib/forecast-ui/browser-cache';
-import type { ForecastContextResponse } from '@/lib/forecast-ui/types';
+} from '@/lib/forecast/ui/browser-cache';
+import type { ForecastContextResponse } from '@/lib/forecast/ui/types';
 
 export type ForecastState =
   | { status: 'loading'; requestKey: string }

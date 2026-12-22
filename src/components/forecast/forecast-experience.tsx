@@ -24,15 +24,15 @@ import { useForecast } from '@/hooks/use-forecast';
 import {
   primeBrowserForecast,
   providerAvailability,
-} from '@/lib/forecast-ui/browser-cache';
+} from '@/lib/forecast/ui/browser-cache';
 import type {
   ForecastInterval,
   ForecastScope,
   ForecastView,
-} from '@/lib/forecast-ui/types';
-import { weatherSymbol } from '@/lib/forecast-ui/labels';
-import { periodsForScope } from '@/lib/forecast-ui/query';
-import { isUrgentSafetyStatus } from '@/lib/forecast-ui/presentation';
+} from '@/lib/forecast/ui/types';
+import { weatherSymbol } from '@/lib/forecast/ui/labels';
+import { periodsForScope } from '@/lib/forecast/ui/query';
+import { isUrgentSafetyStatus } from '@/lib/forecast/ui/presentation';
 import { cn } from '@/lib/utils';
 import type {
   ForecastNavigationIntent,

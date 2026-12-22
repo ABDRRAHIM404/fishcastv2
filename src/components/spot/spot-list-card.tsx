@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
 import {
   localizedSpotDescription,
   localizedSpotName,
-} from '@/lib/forecast-ui/spots';
+} from '@/lib/forecast/ui/spots';
 import { useI18n } from '@/i18n/provider';
 import { difficultyLabel, spotTypeLabel } from '@/i18n/presentation';
 

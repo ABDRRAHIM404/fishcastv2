@@ -4,7 +4,7 @@ import type { Translator } from '@/i18n/types';
 import type {
   ForecastDataQuality,
   ForecastPeriod,
-} from '@/lib/forecast-ui/types';
+} from '@/lib/forecast/ui/types';
 import type { SafetyStatus, SafetyWarning } from '@/lib/safety/types';
 import type { WindRelationship } from '@/lib/spots/exposure';
 import type { ConfidenceLabel, ForecastInputKey } from '@/types/forecast';
@@ -15,8 +15,8 @@ import type {
 } from '@/types/marine';
 import type { DifficultyLevel, SpotType } from '@/types/spot';
 import type { Prevalence, PreferredConditions } from '@/types/species';
-import type { WindowLabel } from '@/lib/timeline/types';
-import { compassLabel } from '@/lib/forecast-ui/labels';
+import type { WindowLabel } from '@/lib/forecast/timeline/types';
+import { compassLabel } from '@/lib/forecast/ui/labels';
 
 const COMPASS_TRANSLATION_KEYS = {
   N: 'direction.n',

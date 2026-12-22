@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import type { Timeline } from '@/lib/timeline/types';
+import type { Timeline } from '@/lib/forecast/timeline/types';
 
 type State =
   | { status: 'loading' }

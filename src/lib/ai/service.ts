@@ -1,12 +1,12 @@
 import 'server-only';
 import { getMarineConditionsForSpot } from '@/lib/marine/service';
-import { getScoreForSpot } from '@/lib/scoring/service';
-import { getTimelineForSpot, todayLocalDate } from '@/lib/timeline/service';
+import { getScoreForSpot } from '@/lib/forecast/scoring/service';
+import { getTimelineForSpot, todayLocalDate } from '@/lib/forecast/timeline/service';
 import { getSpotSpecies, getSpeciesCatalog } from '@/lib/species/queries';
 import { SPOT_TYPE_LABELS, DIFFICULTY_LABELS } from '@/types/spot';
 import type { SpotType, DifficultyLevel } from '@/types/spot';
 import type { DifficultyFactors } from '@/types/spot';
-import type { Timeline } from '@/lib/timeline/types';
+import type { Timeline } from '@/lib/forecast/timeline/types';
 import { buildAiContext, hashAiContext } from '@/lib/ai/context';
 import { buildFallbackRecommendation } from '@/lib/ai/fallback';
 import { requestGeminiRecommendation } from '@/lib/ai/client';

@@ -2,7 +2,7 @@
 
 import { CloudSun, Compass, Database, Droplets, Gauge, Waves, Wind } from 'lucide-react';
 import { ForecastHelp } from '@/components/forecast/forecast-help';
-import type { ForecastPeriod } from '@/lib/forecast-ui/types';
+import type { ForecastPeriod } from '@/lib/forecast/ui/types';
 import { useI18n } from '@/i18n/provider';
 import { formatMeasurement, formatNumber } from '@/i18n/formatting';
 import {

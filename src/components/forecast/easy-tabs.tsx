@@ -12,7 +12,7 @@ import {
   tideExtremes,
   waveVerdict,
   windVerdict,
-} from '@/lib/forecast-ui/easy';
+} from '@/lib/forecast/ui/easy';
 import { moonInfo, moonTimes } from '@/lib/daylight/moon';
 import { calculateAstronomy } from '@/lib/daylight/solar';
 import { cn } from '@/lib/utils';

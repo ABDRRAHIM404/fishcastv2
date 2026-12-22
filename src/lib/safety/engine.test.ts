@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { assessForecastIntegrity } from '@/lib/forecast/integrity';
 import { evaluateForecast } from '@/lib/forecast/evaluate';
 import { computeSafety } from '@/lib/safety/engine';
-import { excellentMarine } from '@/lib/scoring/__fixtures__/marine';
+import { excellentMarine } from '@/lib/forecast/scoring/__fixtures__/marine';
 import { deriveWaveMetrics } from '@/lib/waves/derived';
 import type { MarineConditions } from '@/types/marine';
 

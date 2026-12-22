@@ -1,4 +1,4 @@
-import type { ForecastView } from '@/lib/forecast-ui/types';
+import type { ForecastView } from '@/lib/forecast/ui/types';
 
 export type SpotPageSection =
   | 'overview'

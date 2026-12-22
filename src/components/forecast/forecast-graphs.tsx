@@ -11,9 +11,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import type { ForecastGraphCategory, ForecastPeriod } from '@/lib/forecast-ui/types';
+import type { ForecastGraphCategory, ForecastPeriod } from '@/lib/forecast/ui/types';
 import { Button } from '@/components/ui/button';
-import { directionArrowFrom } from '@/lib/forecast-ui/labels';
+import { directionArrowFrom } from '@/lib/forecast/ui/labels';
 import { useI18n } from '@/i18n/provider';
 import { formatGraphTimestamp, formatMeasurement, formatNumber, formatPercentage, formatScore, formatTime } from '@/i18n/formatting';
 import { compassDirectionLabel, fishingStatus, safetyStatus, tideStatus } from '@/i18n/presentation';

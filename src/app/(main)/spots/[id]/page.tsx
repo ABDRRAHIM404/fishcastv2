@@ -15,11 +15,11 @@ import {
   isForecastInterval,
   isForecastScope,
   isForecastView,
-} from '@/lib/forecast-ui/query';
+} from '@/lib/forecast/ui/query';
 import {
   localizedSpotDescription,
   localizedSpotName,
-} from '@/lib/forecast-ui/spots';
+} from '@/lib/forecast/ui/spots';
 import { spotPageSectionOrDefault } from '@/lib/spot-page/state';
 import { createTranslator } from '@/i18n/dictionaries';
 import { getRequestLocale } from '@/i18n/server';

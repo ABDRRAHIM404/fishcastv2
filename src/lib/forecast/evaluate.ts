@@ -6,8 +6,8 @@ import type {
 } from '@/types/spot';
 import type { ForecastIntegrity } from '@/types/forecast';
 import { assessForecastIntegrity } from '@/lib/forecast/integrity';
-import { computeScore } from '@/lib/scoring/engine';
-import type { ScoreResult } from '@/lib/scoring/types';
+import { computeScore } from '@/lib/forecast/scoring/engine';
+import type { ScoreResult } from '@/lib/forecast/scoring/types';
 import { computeSafety } from '@/lib/safety/engine';
 import type { SafetyResult } from '@/lib/safety/types';
 import type {
